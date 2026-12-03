@@ -1,0 +1,3295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Hookah, cocktails, wines, and late-night bites at The Velvet Room lounge.">
+  <title>The Velvet Room | Hookah Lounge &amp; Bar</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f0e7;
+      --muted: #b7b0a5;
+      --gold: #d7b878;
+      --panel: #1b1e1b;
+      --line: rgba(215, 184, 120, .28);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --modern: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #111312;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .hero, main, footer { font-family: var(--modern); }
+
+    .topbar {
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 1.1rem clamp(1.25rem, 5vw, 5rem);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      letter-spacing: .2em;
+      text-decoration: none;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    nav { display: flex; gap: 1.5rem; }
+
+    nav, .brand { position: relative; }
+    .topbar nav { font-family: var(--sans); }
+
+    .menu-grid .menu-card,
+    #hookah {
+      scroll-margin-top: 6.5rem;
+    }
+
+    .header-actions {
+      align-items: center;
+      display: flex;
+      gap: 1.25rem;
+      padding-right: 7.25rem;
+      position: static;
+      z-index: 1;
+    }
+
+    .language-switch {
+      display: flex;
+      gap: .2rem;
+      position: absolute;
+      right: clamp(1.25rem, 5vw, 5rem);
+      top: 1rem;
+      z-index: 2;
+    }
+
+    .language-button {
+      align-items: center;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      font: inherit;
+      font-size: .72rem;
+      gap: .25rem;
+      letter-spacing: .08em;
+      padding: .3rem .35rem;
+    }
+
+    .language-flag {
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 2px;
+      display: block;
+      flex: 0 0 auto;
+      height: 11px;
+      width: 16px;
+    }
+
+    .language-button:hover,
+    .language-button:focus-visible,
+    .language-button[aria-pressed="true"] {
+      border-color: var(--line);
+      color: var(--gold);
+    }
+
+    @media (min-width: 1200px) {
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      }
+
+      .brand { grid-column: 1; }
+      .header-actions { display: contents; }
+      .topbar nav {
+        grid-column: 2;
+        justify-content: center;
+        white-space: nowrap;
+      }
+    }
+
+    @media (min-width: 721px) and (max-width: 1199px) {
+      .topbar { flex-wrap: wrap; }
+      .header-actions {
+        justify-content: center;
+        margin-top: .5rem;
+        padding-right: 0;
+        width: 100%;
+      }
+      .topbar nav { justify-content: center; }
+      .menu-grid .menu-card,
+      #hookah { scroll-margin-top: 8rem; }
+    }
+
+    @keyframes smoke-drift {
+      0%, 100% { opacity: .25; transform: translateY(5px) translateX(0); }
+      50% { opacity: .8; transform: translateY(-5px) translateX(5px); }
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    nav a:hover, nav a:focus-visible { color: var(--gold); }
+
+    :root[dir="rtl"] .topbar { direction: ltr; }
+    :root[dir="rtl"] .topbar nav { direction: rtl; }
+    :root[dir="rtl"] .hero { direction: ltr; }
+    :root[dir="rtl"] .hero-copy {
+      direction: rtl;
+      max-width: min(100%, 390px);
+      text-align: right;
+    }
+
+    .hero {
+      align-items: center;
+      background:
+        linear-gradient(to top, #111312 0%, rgba(17, 19, 18, .72) 12%, transparent 55%),
+        url("hookah-hero.jpeg") center 55% / cover no-repeat,
+        #111312;
+      display: flex;
+      min-height: 520px;
+      overflow: hidden;
+      padding: 5rem clamp(1.25rem, 10vw, 10rem);
+      position: relative;
+    }
+
+    @media (min-width: 1200px) {
+      .hero {
+        background:
+          linear-gradient(to top, #111312 0%, rgba(17, 19, 18, .72) 12%, transparent 55%),
+          url("hookah-hero-wide.jpg") center / cover no-repeat,
+          #111312;
+      }
+    }
+
+    .hero-stars {
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .hero-stars span {
+      animation: star-twinkle var(--duration) ease-in-out var(--delay) infinite;
+      background: #fff8df;
+      border-radius: 50%;
+      box-shadow: 0 0 5px 1px rgba(255, 238, 190, .7);
+      height: 2px;
+      left: var(--x);
+      opacity: .15;
+      position: absolute;
+      top: var(--y);
+      width: 2px;
+    }
+
+    @keyframes star-twinkle {
+      0%, 100% { opacity: .12; transform: scale(.7); }
+      35% { opacity: .9; transform: scale(1.25); }
+      62% { opacity: .2; transform: scale(.8); }
+      82% { opacity: .72; transform: scale(1.1); }
+    }
+
+    .hero-copy { max-width: 600px; position: relative; z-index: 1; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .hero h1,
+    main .intro h2,
+    main .section-heading,
+    main .menu-card h3,
+    main .menu-item h4 {
+      font-family: var(--modern);
+    }
+
+    .hero-copy p {
+      color: #ded8ce;
+      font-size: 1.2rem;
+      max-width: 430px;
+    }
+
+    .button {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      cursor: pointer;
+      display: inline-block;
+      font-size: .72rem;
+      font-family: inherit;
+      letter-spacing: .18em;
+      margin-top: .8rem;
+      padding: .8rem 1.25rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .button:hover, .button:focus-visible {
+      background: var(--gold);
+      color: #171715;
+    }
+
+    .back-to-top {
+      align-items: center;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      bottom: 1.5rem;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .35);
+      color: #171715;
+      cursor: pointer;
+      display: inline-flex;
+      height: 3.25rem;
+      justify-content: center;
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      transition: transform .2s ease, box-shadow .2s ease;
+      width: 3.25rem;
+      z-index: 20;
+    }
+
+    .floating-contact {
+      align-items: center;
+      background: #171715;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      bottom: 5.5rem;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .35);
+      color: var(--gold);
+      display: inline-flex;
+      height: 3.25rem;
+      justify-content: center;
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+      width: 3.25rem;
+      z-index: 20;
+    }
+
+    .floating-contact:hover {
+      background: var(--gold);
+      box-shadow: 0 7px 20px rgba(0, 0, 0, .45);
+      color: #171715;
+      transform: translateY(-3px);
+    }
+
+    .floating-contact:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .floating-contact svg { height: 1.35rem; width: 1.35rem; }
+
+    .floating-contact[hidden] { display: none; }
+
+    .back-to-top[hidden] { display: none; }
+
+    .back-to-top:hover { box-shadow: 0 7px 20px rgba(0, 0, 0, .45); transform: translateY(-3px); }
+
+    .back-to-top:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .back-to-top svg { height: 1.35rem; width: 1.35rem; }
+
+    .hero-actions {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: .8rem;
+    }
+
+    .hero-actions .button { margin-top: 0; }
+
+    .hero-contact-button,
+    .hero-events-button {
+      align-items: center;
+      display: inline-flex;
+      gap: .55rem;
+    }
+
+    .hero-contact-button svg,
+    .hero-events-button svg {
+      flex: 0 0 auto;
+      height: 1rem;
+      width: 1rem;
+    }
+
+    .experience-form-actions {
+      display: flex;
+      direction: ltr;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: flex-end;
+    }
+
+    .form-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-top: 1rem;
+      padding: 1.25rem;
+    }
+
+    .form-panel[hidden] { display: none; }
+
+    .form-notice,
+    .form-status {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .form-fields {
+      display: grid;
+      gap: .9rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-field { display: grid; gap: .35rem; }
+    .form-field.full-width { grid-column: 1 / -1; }
+
+    .form-field label {
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: #111312;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: inherit;
+      min-width: 0;
+      padding: .65rem .75rem;
+      width: 100%;
+    }
+
+    .form-field textarea {
+      min-height: 7rem;
+      resize: vertical;
+    }
+
+    .form-field input:focus-visible,
+    .form-field textarea:focus-visible {
+      border-color: var(--gold);
+      outline: 2px solid rgba(215, 184, 120, .35);
+      outline-offset: 2px;
+    }
+
+    .form-panel .button { margin-top: 1rem; }
+    .form-status { color: var(--gold); margin: .8rem 0 0; }
+
+    main { padding: 5rem clamp(1.25rem, 8vw, 8rem); }
+
+    main#menu {
+      isolation: isolate;
+      position: relative;
+    }
+
+    main#menu::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 260' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='.8'%3E%3Cg transform='translate(30 24)'%3E%3Cpath d='M13 7h14l-2 6H15zM20 13v18M10 31h20M14 33c-1 5-5 8-5 13 0 8 6 13 11 13s11-5 11-13c0-5-4-8-5-13M24 19c11-8 18 0 12 7l-4 5M16 7l2-4h5l2 4'/%3E%3Ccircle cx='20' cy='46' r='3'/%3E%3C/g%3E%3Cg transform='translate(175 27)'%3E%3Cpath d='M4 5h42L25 26 4 5ZM25 26v17m-9 0h18M10 11h30M35 5l5 8'/%3E%3Ccircle cx='38' cy='17' r='2'/%3E%3C/g%3E%3Cg transform='translate(101 151)'%3E%3Cpath d='M4 36 13 8l31 28H4ZM13 8c5 4 9 4 14 0s9-4 14 0M8 41h42M13 47h32M25 8c-1-5 2-8 5-8 4 0 5 5 2 8'/%3E%3Cpath d='M14 21h7m5 7h7m4 7h5'/%3E%3C/g%3E%3Cg transform='translate(246 151)'%3E%3Cpath d='M12 19h31l-4 23H17l-5-23ZM10 19h35M17 25h22M19 42c1 7 6 11 13 11s12-4 13-11M8 54h42M22 13c-4-4 3-6 0-11m10 11c-4-4 3-6 0-11m10 11c-4-4 3-6 0-11'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-position: center top;
+      background-repeat: repeat;
+      background-size: 160px 139px;
+      content: "";
+      inset: 0;
+      opacity: .08;
+      pointer-events: none;
+      position: absolute;
+      z-index: -1;
+    }
+
+    .intro {
+      margin: 0 auto 3.5rem;
+      max-width: 650px;
+      text-align: center;
+    }
+
+    #menu-intro-start {
+      display: inline-block;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .intro h2, .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .intro p { color: var(--muted); }
+
+    .lounge-gallery { margin: 0 auto 4rem; }
+
+    .lounge-gallery-header {
+      align-items: end;
+      display: flex;
+      gap: 2rem;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .lounge-gallery-heading .eyebrow { display: inline-block; margin-bottom: .6rem; }
+    .lounge-gallery-heading .section-heading { margin-bottom: .6rem; }
+    .lounge-gallery-heading p { color: var(--muted); margin-bottom: 0; }
+
+    .lounge-gallery-carousel {
+      direction: ltr;
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: .2rem .1rem 1rem;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--line) transparent;
+      scrollbar-width: thin;
+    }
+
+    .lounge-gallery-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, .07);
+      flex: 0 0 calc((100% - 2rem) / 3);
+      margin: 0;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .lounge-gallery-card img {
+      aspect-ratio: 4 / 5;
+      background: #292720;
+      display: block;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .lounge-gallery-card figcaption { padding: 1rem 1.1rem 1.15rem; }
+    .lounge-gallery-card h3 { font-size: 1.15rem; margin-bottom: .45rem; }
+    .lounge-gallery-card p { color: var(--muted); margin: 0; }
+    :root[dir="rtl"] .lounge-gallery-card { direction: rtl; text-align: right; }
+
+    .menu-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-card {
+      background: rgba(27, 30, 27, .94);
+      border: 1px solid rgba(255, 255, 255, .07);
+      padding: clamp(1.4rem, 3vw, 2.4rem);
+    }
+
+    .menu-image-frame {
+      margin: 0 0 1.4rem;
+      position: relative;
+    }
+
+    .menu-image {
+      aspect-ratio: 16 / 9;
+      background: #292720;
+      display: block;
+      margin: 0;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .menu-image-caption {
+      align-items: center;
+      bottom: 1rem;
+      display: flex;
+      direction: ltr;
+      gap: .4rem;
+      max-width: calc(100% - 2rem);
+      pointer-events: none;
+      position: absolute;
+      right: 1rem;
+      z-index: 1;
+    }
+
+    .menu-image-label {
+      background: linear-gradient(110deg, #d7b878, #f0d992);
+      clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%);
+      color: #211d13;
+      flex: 0 1 auto;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      max-width: calc(100% - 3.5rem);
+      min-width: 0;
+      overflow: hidden;
+      padding: .62rem 1.15rem .62rem .85rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .menu-image-price {
+      align-items: center;
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #f0d992, #c8a653);
+      border: 2px solid rgba(255, 255, 255, .72);
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+      color: #211d13;
+      display: flex;
+      flex: 0 0 3.5rem;
+      font-size: .84rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      height: 3.5rem;
+      justify-content: center;
+      width: 3.5rem;
+    }
+
+    :root[dir="rtl"] .menu-image-label {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .menu-card h3 {
+      border-bottom: 1px solid var(--line);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      padding-bottom: .85rem;
+    }
+
+    .menu-card-heading {
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem .75rem;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-card-heading h3 {
+      border-bottom: 0;
+      flex: 1 1 12rem;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .menu-card-tagline {
+      border: 1px solid rgba(215, 184, 120, .4);
+      border-radius: 999px;
+      color: var(--gold);
+      flex: 0 0 auto;
+      font-size: .87rem;
+      letter-spacing: .04em;
+      line-height: 1.2;
+      margin-inline-start: auto;
+      padding: .49rem .91rem;
+      white-space: nowrap;
+    }
+
+    #natural-juices { position: relative; }
+
+    .juice-card-ribbon {
+      background: linear-gradient(90deg, #a88443 0%, #f1d996 20%, #d7b878 72%, #a88443 100%);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, .4);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+      color: #2b2417;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      line-height: 1.2;
+      padding: 1rem .3rem 2rem;
+      pointer-events: none;
+      position: absolute;
+      text-align: center;
+      text-transform: uppercase;
+      top: 0;
+      right: 43px;
+      width: 76px;
+      z-index: 2;
+    }
+
+    .juice-card-ribbon::after {
+      background: rgba(255, 255, 255, .22);
+      content: "";
+      height: 75%;
+      left: 50%;
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      width: 1px;
+      z-index: 2;
+    }
+
+    .menu-item {
+      align-items: baseline;
+      display: flex;
+      gap: .75rem;
+      justify-content: space-between;
+      margin: 1.1rem 0;
+    }
+
+    .menu-item h4 {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .menu-item .price {
+      color: var(--gold);
+      direction: ltr;
+      flex: 0 0 auto;
+      font-size: .9rem;
+      unicode-bidi: isolate;
+    }
+
+    .menu-item p {
+      color: var(--muted);
+      font-size: .86rem;
+      margin: .2rem 0 0;
+    }
+
+    .menu-item-with-image {
+      align-items: center;
+      display: grid;
+      gap: .75rem;
+      grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    }
+
+    .menu-item-image {
+      aspect-ratio: 1;
+      border-radius: .25rem;
+      display: block;
+      height: 3.5rem;
+      object-fit: cover;
+      width: 3.5rem;
+      cursor: zoom-in;
+    }
+
+    .menu-item-image:focus-visible,
+    .menu-item-image[aria-pressed="true"] {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .experience {
+      align-items: center;
+      display: grid;
+      gap: clamp(2rem, 6vw, 5rem);
+      grid-template-columns: 1.05fr .95fr;
+      margin-top: 6rem;
+    }
+
+    .experience img {
+      aspect-ratio: 4 / 3;
+      background: #34332d;
+      display: block;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .experience-copy p { color: var(--muted); }
+    .experience-copy .section-heading { margin-bottom: 1rem; }
+
+    .news-section { margin-top: 5rem; }
+
+    .news-header {
+      align-items: end;
+      display: flex;
+      gap: 2rem;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .news-heading { max-width: 650px; }
+    .news-heading .eyebrow { display: inline-block; margin-bottom: .6rem; }
+    .news-heading .section-heading { margin-bottom: .6rem; }
+    .news-heading p { color: var(--muted); margin-bottom: 0; }
+    .news-section > .note { margin: 0 0 1rem; text-align: start; }
+
+    .news-controls {
+      display: flex;
+      flex: 0 0 auto;
+      gap: .6rem;
+      padding-bottom: .2rem;
+    }
+
+    .news-arrow {
+      align-items: center;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--gold);
+      cursor: pointer;
+      display: inline-flex;
+      height: 2.75rem;
+      justify-content: center;
+      transition: background .2s ease, color .2s ease, opacity .2s ease;
+      width: 2.75rem;
+    }
+
+    .news-arrow:hover:not(:disabled),
+    .news-arrow:focus-visible {
+      background: var(--gold);
+      color: #171715;
+    }
+
+    .news-arrow:disabled { cursor: default; opacity: .35; }
+    .news-arrow svg { height: 1.1rem; width: 1.1rem; }
+
+    .news-carousel {
+      direction: ltr;
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: .2rem .1rem 1rem;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--line) transparent;
+      scrollbar-width: thin;
+    }
+
+    .event-calendar {
+      border-top: 1px solid var(--line);
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      scroll-margin-top: 6.5rem;
+    }
+
+    .event-calendar-header {
+      align-items: end;
+      display: flex;
+      gap: 1.5rem;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .event-calendar-header .eyebrow { display: inline-block; margin-bottom: .45rem; }
+    .event-calendar-header h3 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: .45rem; }
+    .event-calendar-header p { color: var(--muted); margin: 0; }
+    .event-calendar-tools { align-items: center; display: flex; gap: 1rem; }
+    .event-calendar-legend { align-items: center; display: flex; flex: 0 0 auto; gap: .55rem; font-size: .75rem; }
+    .event-calendar-controls { display: none; gap: .6rem; }
+    .event-calendar-legend-mark { border: 1px solid var(--gold); border-radius: 50%; height: 1rem; width: 1rem; }
+
+    .event-calendar-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .event-month {
+      background: rgba(25, 26, 23, .88);
+      border: 1px solid var(--line);
+      min-width: 0;
+      padding: clamp(.85rem, 2vw, 1.2rem);
+    }
+
+    .event-month h4 {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .event-month-calendar { direction: ltr; }
+
+    .event-weekdays,
+    .event-days {
+      display: grid;
+      gap: .3rem;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      text-align: center;
+    }
+
+    .event-weekdays { margin-bottom: .45rem; }
+
+    .event-weekday {
+      color: var(--muted);
+      font-size: .63rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-transform: uppercase;
+    }
+
+    .event-date {
+      align-items: center;
+      aspect-ratio: 1;
+      color: var(--cream);
+      display: grid;
+      font-size: .76rem;
+      justify-items: center;
+      text-decoration: none;
+    }
+
+    .event-date-link {
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .event-date-link:hover,
+    .event-date-link:focus-visible {
+      background: var(--gold);
+      color: #171715;
+      outline: none;
+    }
+
+    .event-banners { display: grid; gap: .65rem; margin-top: 1.1rem; }
+
+    .event-banner {
+      background: rgba(215, 184, 120, .07);
+      border-inline-start: 2px solid rgba(215, 184, 120, .3);
+      padding-block: .8rem;
+      padding-inline-end: 7.5rem;
+      padding-inline-start: .85rem;
+      position: relative;
+      scroll-margin-top: 7rem;
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .event-banner-image {
+      border: 1px solid rgba(215, 184, 120, .3);
+      height: calc(100% - .8rem);
+      inset-inline-end: .4rem;
+      object-fit: cover;
+      position: absolute;
+      top: .4rem;
+      width: 7rem;
+    }
+
+    .event-banner.is-active {
+      background: rgba(215, 184, 120, .14);
+      border-inline-start-color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(215, 184, 120, .18);
+    }
+
+    .event-banner-label {
+      color: var(--gold);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      margin-bottom: .35rem;
+      text-transform: uppercase;
+    }
+
+    .event-banner-date { color: var(--cream); font-size: .72rem; font-weight: 600; margin-bottom: .4rem; }
+    .event-banner h5 { font-size: .95rem; line-height: 1.35; margin-bottom: .35rem; }
+    .event-banner-description { color: var(--muted); font-size: .76rem; margin: 0; }
+    .event-banner-empty { color: var(--muted); font-size: .76rem; margin: 1rem 0 0; }
+    .event-calendar-note { font-size: .72rem; margin-top: 1rem; text-align: start; }
+
+    .news-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, .07);
+      flex: 0 0 calc((100% - 1.25rem) / 2);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    @media (min-width: 1200px) {
+      .news-card { flex-basis: 44%; }
+    }
+
+    .news-card img {
+      aspect-ratio: 16 / 9;
+      background: #292720;
+      display: block;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .news-card-copy { padding: clamp(1.1rem, 2.5vw, 1.7rem); }
+
+    .news-category {
+      color: var(--gold);
+      display: block;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      margin-bottom: .6rem;
+      text-transform: uppercase;
+    }
+
+    .news-card h3 {
+      font-size: 1.4rem;
+      line-height: 1.25;
+      margin-bottom: .65rem;
+    }
+
+    .news-card p { color: var(--muted); }
+    .news-card .news-teaser { margin-bottom: .85rem; }
+
+    .news-card details p { margin: .25rem 0 0; }
+
+    .news-card summary {
+      color: var(--gold);
+      cursor: pointer;
+      font-size: .78rem;
+      list-style-position: inside;
+      text-underline-offset: .25em;
+      text-decoration: underline;
+      width: fit-content;
+    }
+
+    .news-card summary:focus-visible,
+    .news-arrow:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    :root[dir="rtl"] .news-card { direction: rtl; text-align: right; }
+
+    .hookah-feature {
+      align-items: center;
+      background: linear-gradient(135deg, #1b1e1b, #171816);
+      border: 1px solid rgba(255, 255, 255, .07);
+      display: grid;
+      gap: clamp(2rem, 6vw, 5rem);
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      margin-top: 5rem;
+      padding: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .hookah-art {
+      align-items: center;
+      background: radial-gradient(ellipse at center, rgba(215, 184, 120, .12), transparent 68%);
+      display: flex;
+      justify-content: center;
+      min-height: 320px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hookah-art > svg:not(.sarajevo-skyline) {
+      filter: drop-shadow(0 0 3px #111312) drop-shadow(0 0 7px rgba(17, 19, 18, .8));
+      max-height: 340px;
+      position: relative;
+      width: min(100%, 300px);
+      z-index: 1;
+    }
+
+    .hookah-art > .sarajevo-skyline {
+      height: auto;
+      left: 50%;
+      max-height: none;
+      opacity: .88;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100%, 560px);
+      z-index: 0;
+    }
+
+    .hookah-smoke { animation: smoke-drift 5s ease-in-out infinite; }
+    .hookah-smoke:nth-child(2) { animation-delay: -1.5s; }
+    .hookah-smoke:nth-child(3) { animation-delay: -3s; }
+    .hookah-metal { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+    .hookah-metal-line { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+    .hookah-ceramic { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+    .hookah-glass { fill: none; stroke: var(--gold); stroke-opacity: .9; stroke-width: 2; }
+    .hookah-glass-highlight { fill: none; stroke: var(--gold); stroke-opacity: .6; stroke-linecap: round; stroke-width: 2; }
+    .hookah-water { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-opacity: .75; stroke-width: 1.2; }
+    .hookah-waterline { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-width: 2; }
+    .hookah-hose { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-width: 5; }
+    .hookah-hose-highlight { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-width: 1.4; }
+    .hookah-bubble {
+      animation: bubble-rise 2s ease-in infinite;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: .8;
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hookah-bubble:nth-of-type(2) { animation-delay: .65s; }
+    .hookah-bubble:nth-of-type(3) { animation-delay: 1.3s; }
+
+    @keyframes bubble-rise {
+      0% { opacity: 0; transform: translateY(3px) scale(.65); }
+      25% { opacity: .85; }
+      100% { opacity: 0; transform: translateY(-26px) scale(1.05); }
+    }
+
+    .hookah-copy p { color: var(--muted); }
+    .hookah-copy .section-heading { margin-bottom: 1rem; }
+    .hookah-copy .menu-item { border-bottom: 1px solid rgba(255, 255, 255, .08); padding-bottom: .8rem; }
+    .hookah-copy .menu-item:last-of-type { border-bottom: 0; }
+
+    .note {
+      color: var(--muted);
+      font-size: .78rem;
+      margin: 2rem 0 0;
+      text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .footer-contact,
+    .footer-socials {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem 1.4rem;
+      justify-content: center;
+    }
+
+    .footer-contact-heading {
+      color: var(--gold);
+      font-size: .9rem;
+      letter-spacing: .14em;
+      margin: 1.2rem 0 .4rem;
+      text-transform: uppercase;
+    }
+
+    .footer-contact { margin: .4rem 0 1.2rem; }
+
+    .footer-address {
+      display: flex;
+      justify-content: center;
+      margin: -.7rem 0 1.2rem;
+    }
+
+    .footer-contact-link {
+      align-items: center;
+      color: var(--gold);
+      display: inline-flex;
+      font-size: 1rem;
+      gap: .5rem;
+      text-decoration: none;
+    }
+
+    .footer-icon {
+      fill: none;
+      height: 1.3rem;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+      width: 1.3rem;
+    }
+
+    .footer-socials { gap: .8rem; margin: 1rem 0 .65rem; }
+
+    .footer-social-link {
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--gold);
+      display: inline-flex;
+      height: 2.5rem;
+      justify-content: center;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+      width: 2.5rem;
+    }
+
+    .footer-social-link:hover,
+    .footer-social-link:focus-visible {
+      background: var(--gold);
+      color: #171715;
+    }
+
+    .footer-contact-note {
+      font-size: .7rem;
+      margin: .75rem 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: .8rem; }
+      .brand { font-size: .88rem; letter-spacing: .12em; }
+      .header-actions { align-items: flex-start; flex-wrap: wrap; gap: .8rem 1rem; padding-right: 0; width: 100%; }
+      .language-switch { gap: .1rem; }
+      .language-button { font-size: .64rem; padding: .24rem .25rem; }
+      nav { flex-wrap: nowrap; gap: .8rem 1.2rem; justify-content: space-between; overflow-x: auto; width: 100%; }
+      nav a { flex: 1 0 auto; text-align: center; white-space: nowrap; }
+      .menu-grid .menu-card,
+      #hookah { scroll-margin-top: 7rem; }
+      .hero { min-height: 460px; }
+      .menu-grid, .experience { grid-template-columns: 1fr; }
+      .news-header { align-items: flex-start; }
+      .news-card { flex-basis: min(88%, 380px); }
+      .event-calendar { scroll-margin-top: 7rem; }
+      .event-calendar-grid {
+        direction: ltr;
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: .2rem .1rem 1rem;
+        scroll-behavior: smooth;
+        scroll-padding-inline: .1rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-color: var(--line) transparent;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      .event-month { flex: 0 0 min(88%, 420px); scroll-snap-align: start; }
+      .event-calendar-controls { display: flex; }
+      :root[dir="rtl"] .event-month { direction: rtl; }
+      .event-calendar-header { align-items: flex-start; flex-direction: column; gap: .75rem; }
+      .lounge-gallery-header { align-items: flex-start; }
+      .lounge-gallery-card { flex-basis: min(62%, 300px); }
+      .hookah-feature { grid-template-columns: 1fr; }
+      .hookah-art { min-height: 240px; }
+      .form-fields { grid-template-columns: 1fr; }
+      .form-field.full-width { grid-column: auto; }
+      .experience { margin-top: 4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .news-header { flex-direction: column; gap: 1rem; }
+      .news-card { flex-basis: 100%; }
+      .lounge-gallery-header { flex-direction: column; gap: 1rem; }
+      .lounge-gallery-card { flex-basis: min(78%, 300px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .hookah-smoke, .hookah-bubble { animation: none; }
+      .hero-stars span { animation: none; opacity: .25; }
+      .news-carousel { scroll-behavior: auto; }
+      .lounge-gallery-carousel { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Velvet Room home">The Velvet Room</a>
+    <div class="header-actions">
+      <nav aria-label="Main navigation" data-i18n-aria="navLabel">
+        <a href="#hookah" data-i18n="navHookah">Hookah</a>
+        <a href="#cocktails" data-i18n="navCocktails">Cocktails</a>
+        <a href="#wine" data-i18n="navWine">Wine &amp; beer</a>
+        <a href="#bites" data-i18n="navBites">Small plates</a>
+        <a href="#coffee" data-i18n="navCoffee">Coffee &amp; sweets</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria="languageLabel">
+        <button class="language-button" type="button" data-language="en" aria-label="Switch to English" aria-pressed="true">
+          <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="40" fill="#012169"></rect>
+            <path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="9"></path>
+            <path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"></path>
+            <path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="14"></path>
+            <path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"></path>
+          </svg>
+          <span>EN</span>
+        </button>
+        <button class="language-button" type="button" data-language="bs" aria-label="Prebaci na bosanski" aria-pressed="false">
+          <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="40" fill="#002395"></rect>
+            <path d="M22 0h38v40z" fill="#fecb00"></path>
+            <g fill="#fff">
+              <circle cx="23" cy="3" r="2"></circle><circle cx="28" cy="9" r="2"></circle>
+              <circle cx="33" cy="15" r="2"></circle><circle cx="38" cy="21" r="2"></circle>
+              <circle cx="43" cy="27" r="2"></circle><circle cx="48" cy="33" r="2"></circle>
+              <circle cx="53" cy="39" r="2"></circle>
+            </g>
+          </svg>
+          <span>BS</span>
+        </button>
+        <button class="language-button" type="button" data-language="tr" aria-label="Switch to Turkish" aria-pressed="false">
+          <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="40" fill="#e30a17"></rect>
+            <circle cx="25" cy="20" r="11" fill="#fff"></circle>
+            <circle cx="29" cy="17" r="9" fill="#e30a17"></circle>
+            <path d="m41 12 2.2 5.3 5.7.4-4.4 3.6 1.5 5.5-5-3-4.8 3 1.4-5.5-4.4-3.6 5.7-.4z" fill="#fff"></path>
+          </svg>
+          <span>TR</span>
+        </button>
+        <button class="language-button" type="button" data-language="de" aria-label="Switch to German" aria-pressed="false">
+          <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="13.34" fill="#000"></rect>
+            <rect y="13.33" width="60" height="13.34" fill="#d00"></rect>
+            <rect y="26.66" width="60" height="13.34" fill="#ffce00"></rect>
+          </svg>
+          <span>DE</span>
+        </button>
+        <button class="language-button" type="button" data-language="ar" aria-label="Switch to Arabic" aria-pressed="false">
+          <svg class="language-flag" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="40" fill="#006c35"></rect>
+            <path d="M12 25h34" stroke="#fff" stroke-width="2"></path>
+            <path d="m44 23 5 2-5 2" fill="#fff"></path>
+          </svg>
+          <span>AR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-stars" aria-hidden="true">
+      <span style="--x:8%;--y:14%;--delay:-1.7s;--duration:3.1s"></span>
+      <span style="--x:19%;--y:27%;--delay:-.4s;--duration:4.6s"></span>
+      <span style="--x:31%;--y:9%;--delay:-3.2s;--duration:2.8s"></span>
+      <span style="--x:43%;--y:22%;--delay:-2.1s;--duration:5.2s"></span>
+      <span style="--x:56%;--y:11%;--delay:-.8s;--duration:3.7s"></span>
+      <span style="--x:68%;--y:30%;--delay:-4.3s;--duration:5.5s"></span>
+      <span style="--x:79%;--y:16%;--delay:-1.2s;--duration:2.6s"></span>
+      <span style="--x:91%;--y:25%;--delay:-2.9s;--duration:4.1s"></span>
+      <span style="--x:13%;--y:47%;--delay:-3.7s;--duration:4.8s"></span>
+      <span style="--x:27%;--y:62%;--delay:-1.1s;--duration:3.4s"></span>
+      <span style="--x:39%;--y:43%;--delay:-4.8s;--duration:5.7s"></span>
+      <span style="--x:51%;--y:70%;--delay:-2.5s;--duration:3s"></span>
+      <span style="--x:63%;--y:52%;--delay:-.6s;--duration:4.4s"></span>
+      <span style="--x:74%;--y:76%;--delay:-3.4s;--duration:3.8s"></span>
+      <span style="--x:86%;--y:58%;--delay:-1.9s;--duration:5s"></span>
+      <span style="--x:96%;--y:44%;--delay:-4.1s;--duration:2.9s"></span>
+      <span style="--x:6%;--y:82%;--delay:-2.7s;--duration:4.3s"></span>
+      <span style="--x:34%;--y:88%;--delay:-.9s;--duration:5.3s"></span>
+      <span style="--x:58%;--y:91%;--delay:-3.9s;--duration:3.3s"></span>
+      <span style="--x:94%;--y:86%;--delay:-1.5s;--duration:4.7s"></span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="heroEyebrow">An evening, well spent</span>
+      <h1 id="page-title"><span data-i18n="heroTitleFirst">Stay for</span><br><span data-i18n="heroTitleSecond">the night.</span></h1>
+      <p data-i18n="heroDescription">Signature hookah, thoughtful cocktails, candlelit corners, and something delicious for the table.</p>
+      <div class="hero-actions">
+        <a class="button" href="#menu-intro-start" data-i18n="exploreMenu">Explore the menu</a>
+        <a class="button hero-events-button" href="#event-calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+          </svg>
+          <span data-i18n="heroEvents">Events</span>
+        </a>
+        <a class="button hero-contact-button" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"></path>
+          </svg>
+          <span data-i18n="footerContactLabel">Contact</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main id="menu">
+    <section class="lounge-gallery" aria-labelledby="gallery-title">
+      <div class="lounge-gallery-header">
+        <div class="lounge-gallery-heading">
+          <span class="eyebrow" data-i18n="galleryEyebrow">Inside the lounge</span>
+          <h2 class="section-heading" id="gallery-title" data-i18n="galleryTitle">Find your corner</h2>
+          <p data-i18n="galleryDescription">Take a look inside, and find a little space to settle in.</p>
+        </div>
+        <div class="news-controls" role="group" aria-label="Gallery controls" data-i18n-aria="galleryControls">
+          <button class="news-arrow" type="button" data-gallery-direction="-1" aria-label="Previous photos" data-i18n-aria="galleryPrevious" aria-controls="gallery-carousel" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <button class="news-arrow" type="button" data-gallery-direction="1" aria-label="Next photos" data-i18n-aria="galleryNext" aria-controls="gallery-carousel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-7-7 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lounge-gallery-carousel" id="gallery-carousel" role="region" aria-label="Lounge gallery" data-i18n-aria="galleryTitle" tabindex="0">
+        <figure class="lounge-gallery-card">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" alt="Warmly lit lounge interior with intimate seating" data-i18n-alt="gallery1ImageAlt" loading="lazy">
+          <figcaption>
+            <h3 data-i18n="gallery1Title">A candlelit corner</h3>
+            <p data-i18n="gallery1Description">Soft amber light and intimate seating for a slower evening.</p>
+          </figcaption>
+        </figure>
+        <figure class="lounge-gallery-card">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" alt="Airy cafe dining room with brick walls and wooden tables" data-i18n-alt="gallery2ImageAlt" loading="lazy">
+          <figcaption>
+            <h3 data-i18n="gallery2Title">The dining room</h3>
+            <p data-i18n="gallery2Description">An airy room, textured brick, and plenty of space to settle in.</p>
+          </figcaption>
+        </figure>
+        <figure class="lounge-gallery-card">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" alt="Restaurant lounge with tables set for an evening" data-i18n-alt="gallery3ImageAlt" loading="lazy">
+          <figcaption>
+            <h3 data-i18n="gallery3Title">Gather around</h3>
+            <p data-i18n="gallery3Description">Settle in with friends beneath the glow of pendant lights.</p>
+          </figcaption>
+        </figure>
+        <figure class="lounge-gallery-card">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&amp;fit=crop&amp;w=720&amp;h=1280&amp;q=80" alt="Cosy restaurant interior with a tucked-away seating area" data-i18n-alt="gallery4ImageAlt" loading="lazy">
+          <figcaption>
+            <h3 data-i18n="gallery4Title">A tucked-away booth</h3>
+            <p data-i18n="gallery4Description">A quiet nook for conversation, cocktails, and one more song.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="intro" id="menu-intro" aria-labelledby="menu-title">
+      <span class="eyebrow" id="menu-intro-start" data-i18n="introEyebrow">At the bar</span>
+      <h2 id="menu-title" data-i18n="introTitle">A little indulgence</h2>
+      <p data-i18n="introDescription">Classic pours and house favorites, made for slow evenings and good company.</p>
+    </section>
+
+    <div class="menu-grid">
+      <section class="menu-card" id="cocktails" aria-labelledby="cocktails-title">
+        <div class="menu-image-frame">
+          <img class="menu-image" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Colorful cocktails served at the bar" data-i18n-alt="cocktailImageAlt" loading="lazy">
+          <div class="menu-image-caption" aria-hidden="true">
+            <span class="menu-image-label">Velvet Old Fashioned</span>
+            <span class="menu-image-price">$16</span>
+          </div>
+        </div>
+        <div class="menu-card-heading">
+          <h3 id="cocktails-title" data-i18n="cocktailsTitle">House cocktails</h3>
+          <span class="menu-card-tagline" data-i18n="cocktailsTagline">A little sparkle</span>
+        </div>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="cocktail1Name">Velvet Old Fashioned</h4><p data-i18n="cocktail1Description">Rye whiskey, maple, aromatic bitters, orange</p></div>
+          <span class="price">$16</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="cocktail2Name">Midnight Martini</h4><p data-i18n="cocktail2Description">Vodka, espresso, coffee liqueur, cacao</p></div>
+          <span class="price">$15</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1609951651556-5334e2706168?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="cocktail3Name">Rosemary 75</h4><p data-i18n="cocktail3Description">Gin, lemon, rosemary syrup, sparkling wine</p></div>
+          <span class="price">$16</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="cocktail4Name">Golden Hour Spritz</h4><p data-i18n="cocktail4Description">Bitter orange, elderflower, bubbles, soda</p></div>
+          <span class="price">$14</span>
+        </article>
+      </section>
+
+      <section class="menu-card" id="wine" aria-labelledby="wine-title">
+        <div class="menu-image-frame">
+          <img class="menu-image" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Wine glasses ready to serve" data-i18n-alt="wineImageAlt" loading="lazy">
+          <div class="menu-image-caption" aria-hidden="true">
+            <span class="menu-image-label">Prosecco, Veneto</span>
+            <span class="menu-image-price">$14</span>
+          </div>
+        </div>
+        <div class="menu-card-heading">
+          <h3 id="wine-title" data-i18n="wineTitle">Wine &amp; beer</h3>
+          <span class="menu-card-tagline" data-i18n="wineTagline">Cheers to tonight</span>
+        </div>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="wine1Name">Prosecco, Veneto</h4><p data-i18n="wine1Description">Bright pear, white peach · glass</p></div>
+          <span class="price">$14</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1769140243164-b677642e9279?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="wine2Name">Pinot Noir, Willamette</h4><p data-i18n="wine2Description">Red cherry, soft spice · glass</p></div>
+          <span class="price">$17</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1585553616435-2dc0a54e271d?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="wine3Name">Chardonnay, Sonoma</h4><p data-i18n="wine3Description">Citrus, orchard fruit, gentle oak · glass</p></div>
+          <span class="price">$16</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="wine4Name">Local craft lager</h4><p data-i18n="wine4Description">Clean, crisp, easy drinking · draft</p></div>
+          <span class="price">$9</span>
+        </article>
+      </section>
+
+      <section class="menu-card" id="bites" aria-labelledby="bites-title">
+        <div class="menu-image-frame">
+          <img class="menu-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Chocolate cake served for dessert" data-i18n-alt="bitesImageAlt" loading="lazy">
+          <div class="menu-image-caption" aria-hidden="true">
+            <span class="menu-image-label">Truffle fries</span>
+            <span class="menu-image-price">$12</span>
+          </div>
+        </div>
+        <div class="menu-card-heading">
+          <h3 id="bites-title" data-i18n="bitesTitle">For the table</h3>
+          <span class="menu-card-tagline" data-i18n="bitesTagline">Made to share</span>
+        </div>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1598679253544-2c97992403ea?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="Crispy truffle fries with herbs on a plate" data-i18n-alt="bite1ImageAlt" loading="lazy">
+          <div><h4 data-i18n="bite1Name">Truffle fries</h4><p data-i18n="bite1Description">Parmesan, herbs, roasted garlic aioli</p></div>
+          <span class="price">$12</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1649400454485-b8ad827f929d?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="Burrata with tomatoes and fresh basil" data-i18n-alt="bite2ImageAlt" loading="lazy">
+          <div><h4 data-i18n="bite2Name">Burrata &amp; stone fruit</h4><p data-i18n="bite2Description">Grilled sourdough, basil, aged balsamic</p></div>
+          <span class="price">$18</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1661331312661-150b7338aeef?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="Beef tartare with egg yolk and crisp toast" data-i18n-alt="bite3ImageAlt" loading="lazy">
+          <div><h4 data-i18n="bite3Name">Steak tartare</h4><p data-i18n="bite3Description">Caper, shallot, cured egg yolk, crisps</p></div>
+          <span class="price">$21</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1617305855058-336d24456869?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="Chocolate fondant dessert served with cream" data-i18n-alt="bite4ImageAlt" loading="lazy">
+          <div><h4 data-i18n="bite4Name">Chocolate fondant</h4><p data-i18n="bite4Description">Warm dark chocolate, vanilla cream, sea salt</p></div>
+          <span class="price">$13</span>
+        </article>
+      </section>
+
+      <section class="menu-card" aria-labelledby="zero-proof-title">
+        <div class="menu-image-frame">
+          <img class="menu-image" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Colorful alcohol-free drinks with fresh fruit" data-i18n-alt="zeroImageAlt" loading="lazy">
+          <div class="menu-image-caption" aria-hidden="true">
+            <span class="menu-image-label">Garden &amp; Tonic</span>
+            <span class="menu-image-price">$10</span>
+          </div>
+        </div>
+        <div class="menu-card-heading">
+          <h3 id="zero-proof-title" data-i18n="zeroTitle">Zero proof</h3>
+          <span class="menu-card-tagline" data-i18n="zeroTagline">Fresh &amp; feel-good</span>
+        </div>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1609951651556-5334e2706168?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="zero1Name">Garden &amp; Tonic</h4><p data-i18n="zero1Description">Cucumber, lime, garden herbs, tonic</p></div>
+          <span class="price">$10</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1694166055022-67ac18163546?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="zero2Name">Spiced Pear Fizz</h4><p data-i18n="zero2Description">Pear, ginger, lemon, sparkling water</p></div>
+          <span class="price">$11</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1654074517750-f854f7c27d62?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="zero3Name">Afterglow</h4><p data-i18n="zero3Description">Blood orange, hibiscus, vanilla, soda</p></div>
+          <span class="price">$10</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1507281549113-040fcfef650e?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="zero4Name">Lavender Lemon Sparkler</h4><p data-i18n="zero4Description">Lemon, lavender syrup, fresh mint, sparkling water</p></div>
+          <span class="price">$11</span>
+        </article>
+      </section>
+
+      <section class="menu-card" id="coffee" aria-labelledby="coffee-title">
+        <div class="menu-image-frame">
+          <img class="menu-image" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A cup of freshly brewed coffee" data-i18n-alt="coffeeImageAlt" loading="lazy">
+          <div class="menu-image-caption" aria-hidden="true">
+            <span class="menu-image-label">Bosnian coffee</span>
+            <span class="menu-image-price">$7</span>
+          </div>
+        </div>
+        <div class="menu-card-heading">
+          <h3 id="coffee-title" data-i18n="coffeeTitle">Coffee &amp; sweets</h3>
+          <span class="menu-card-tagline" data-i18n="coffeeTagline">A sweet moment</span>
+        </div>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="coffee1Name">Bosnian coffee</h4><p data-i18n="coffee1Description">Slow-brewed coffee, served with rahat lokum</p></div>
+          <span class="price">$7</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="coffee2Name">Espresso</h4><p data-i18n="coffee2Description">A rich, short shot</p></div>
+          <span class="price">$4</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1562007908-17c67e878c88?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="coffee3Name">Tufahija</h4><p data-i18n="coffee3Description">Walnut-stuffed apple, vanilla cream</p></div>
+          <span class="price">$11</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1673551490812-eaee2e9bf0ef?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="coffee4Name">Cake of the day</h4><p data-i18n="coffee4Description">House-made cake with seasonal fruit</p></div>
+          <span class="price">$12</span>
+        </article>
+      </section>
+
+      <section class="menu-card" id="natural-juices" aria-labelledby="juices-title">
+        <span class="juice-card-ribbon" data-i18n="mostPopular">Most popular</span>
+        <div class="menu-image-frame">
+          <img class="menu-image" src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Freshly squeezed juice served with fruit" data-i18n-alt="juiceImageAlt" loading="lazy">
+          <div class="menu-image-caption" aria-hidden="true">
+            <span class="menu-image-label">Fresh orange juice</span>
+            <span class="menu-image-price">$8</span>
+          </div>
+        </div>
+        <div class="menu-card-heading">
+          <h3 id="juices-title" data-i18n="juiceTitle">Fresh natural juices</h3>
+          <span class="menu-card-tagline" data-i18n="juiceTagline">Fresh &amp; uplifting</span>
+        </div>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="juice1Name">Fresh orange juice</h4><p data-i18n="juice1Description">Freshly squeezed to order</p></div>
+          <span class="price">$8</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1645285720186-c7a90fb4d60a?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="juice2Name">Green apple juice</h4><p data-i18n="juice2Description">Crisp, freshly pressed green apples</p></div>
+          <span class="price">$7</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1602860637860-fa3d04533a07?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="juice3Name">Pomegranate juice</h4><p data-i18n="juice3Description">Freshly pressed pomegranate</p></div>
+          <span class="price">$9</span>
+        </article>
+        <article class="menu-item menu-item-with-image">
+          <img class="menu-item-image" src="https://images.unsplash.com/photo-1528556860752-2a6a19a285a3?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div><h4 data-i18n="juice4Name">Carrot-Ginger Juice</h4><p data-i18n="juice4Description">Freshly pressed carrot, apple, and ginger</p></div>
+          <span class="price">$8</span>
+        </article>
+      </section>
+    </div>
+
+    <section class="hookah-feature" id="hookah" aria-labelledby="hookah-title">
+      <div class="hookah-art">
+        <svg class="sarajevo-skyline" viewBox="0 108 740 205" role="img" aria-labelledby="sarajevo-art-title">
+          <title id="sarajevo-art-title" data-i18n="sarajevoArtTitle">Gold single-line Sarajevo skyline artwork</title>
+          <defs>
+            <filter id="gold-line-art" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="
+                0 0 0 0 .843
+                0 0 0 0 .722
+                0 0 0 0 .471
+                -.2126 -.7152 -.0722 0 1
+              "></feColorMatrix>
+            </filter>
+          </defs>
+          <image
+            href="https://img.magnific.com/premium-vector/single-continuous-line-drawing-sarajevo-skyline-bosnia-herzegovina-famous-landscape-design-vector_533993-10063.jpg?semt=ais_hybrid&amp;w=740&amp;q=80"
+            width="740"
+            height="493"
+            filter="url(#gold-line-art)"
+          ></image>
+        </svg>
+        <svg viewBox="0 0 300 360" role="img" aria-labelledby="hookah-graphic-title hookah-graphic-desc">
+          <title id="hookah-graphic-title" data-i18n="hookahGraphicTitle">Decorative hookah illustration</title>
+          <desc id="hookah-graphic-desc" data-i18n="hookahGraphicDescription">A detailed hookah with a ceramic bowl, polished metal stem, curved hose, glass water base, drifting smoke, and rising bubbles.</desc>
+          <defs>
+            <clipPath id="hookah-vase-clip">
+              <path d="M143 250 C142 261 128 269 124 285 C117 308 135 322 154 322 C173 322 191 308 184 285 C180 269 166 261 165 250 Z"></path>
+            </clipPath>
+          </defs>
+          <g fill="none" stroke="var(--gold)" stroke-linecap="round" stroke-width="2">
+            <path class="hookah-smoke" d="M137 83 C112 62 153 48 132 27 C122 17 135 10 141 4"></path>
+            <path class="hookah-smoke" d="M164 81 C145 61 184 49 166 31 C152 18 172 11 177 4"></path>
+            <path class="hookah-smoke" d="M190 84 C174 65 207 53 193 38 C182 26 198 17 203 9"></path>
+          </g>
+          <path class="hookah-ceramic" d="M131 91 Q154 83 177 91 L171 119 Q154 127 137 119 Z"></path>
+          <ellipse class="hookah-metal" cx="154" cy="91" rx="23" ry="5"></ellipse>
+          <path d="M136 94 Q154 99 172 94" fill="none" stroke="var(--gold)" stroke-width="1"></path>
+          <circle cx="145" cy="91" r="1.2" fill="var(--gold)"></circle>
+          <circle cx="154" cy="89" r="1.2" fill="var(--gold)"></circle>
+          <circle cx="163" cy="91" r="1.2" fill="var(--gold)"></circle>
+          <path class="hookah-metal" d="M119 130 Q154 124 189 130 L186 136 Q154 142 122 136 Z"></path>
+          <ellipse cx="154" cy="130" rx="35" ry="5" fill="none" stroke="var(--gold)" stroke-opacity=".7" stroke-width="1.5"></ellipse>
+          <path class="hookah-metal" d="M149 135 H159 L162 258 H146 Z"></path>
+          <path d="M147 158 H161 M147 164 H161 M147 230 H161" fill="none" stroke="var(--gold)" stroke-width="1.4"></path>
+          <path class="hookah-metal" d="M142 143 H166 L163 151 H145 Z M143 239 H165 L168 248 H140 Z"></path>
+          <path d="M154 151 V294" fill="none" stroke="var(--gold)" stroke-opacity=".65" stroke-width="1.2"></path>
+          <path class="hookah-glass" d="M143 250 C142 261 128 269 124 285 C117 308 135 322 154 322 C173 322 191 308 184 285 C180 269 166 261 165 250 Z"></path>
+          <g clip-path="url(#hookah-vase-clip)">
+            <path class="hookah-water" d="M128 296 Q139 292 150 296 T172 296 T183 296"></path>
+            <path class="hookah-water" d="M134 301 Q144 298 154 301 T174 301"></path>
+            <path class="hookah-waterline" d="M124 286 Q154 292 184 286"></path>
+            <circle class="hookah-bubble" cx="141" cy="309" r="2.8"></circle>
+            <circle class="hookah-bubble" cx="155" cy="314" r="2.3"></circle>
+            <circle class="hookah-bubble" cx="168" cy="305" r="3"></circle>
+          </g>
+          <path class="hookah-glass-highlight" d="M133 276 C128 287 130 300 137 307"></path>
+          <path class="hookah-glass-highlight" d="M176 278 C181 287 180 296 177 301"></path>
+          <ellipse class="hookah-metal" cx="154" cy="322" rx="20" ry="4"></ellipse>
+          <path class="hookah-metal-line" d="M164 178 C189 175 198 190 194 211 C190 233 218 237 222 255 C225 267 217 275 205 272"></path>
+          <path class="hookah-hose-highlight" d="M164 178 C189 175 198 190 194 211 C190 233 218 237 222 255 C225 267 217 275 205 272"></path>
+          <path class="hookah-metal" d="M159 174 L169 177 L166 186 L159 184 Z"></path>
+          <path class="hookah-metal" d="M205 269 L214 272 L204 295 L197 292 Z"></path>
+          <path d="M198 293 L204 295 L200 303 L195 301 Z" fill="none" stroke="var(--gold)" stroke-width="1"></path>
+        </svg>
+      </div>
+      <div class="hookah-copy">
+        <span class="eyebrow" data-i18n="hookahEyebrow">Settle in, stay awhile</span>
+        <h2 class="section-heading" id="hookah-title" data-i18n="hookahTitle">The hookah lounge</h2>
+        <p data-i18n="hookahDescription">Choose a classic flavor or ask our team for a house blend. Each session includes a fresh setup and service.</p>
+        <article class="menu-item">
+          <div><h4 data-i18n="hookah1Name">Classic session</h4><p data-i18n="hookah1Description">House flavor selection</p></div>
+          <span class="price">$28</span>
+        </article>
+        <article class="menu-item">
+          <div><h4 data-i18n="hookah2Name">Signature blend</h4><p data-i18n="hookah2Description">Two-flavor pairing, curated by the house</p></div>
+          <span class="price">$36</span>
+        </article>
+        <article class="menu-item">
+          <div><h4 data-i18n="hookah3Name">Premium reserve</h4><p data-i18n="hookah3Description">Premium flavor selection</p></div>
+          <span class="price">$42</span>
+        </article>
+        <p class="note" data-i18n="hookahLegalNote">Sample pricing. Available only to guests of legal smoking age; please follow local regulations.</p>
+      </div>
+    </section>
+
+    <section class="news-section" aria-labelledby="stories-title">
+      <div class="news-header">
+        <div class="news-heading">
+          <span class="eyebrow" data-i18n="storiesEyebrow">From the lounge</span>
+          <h2 class="section-heading" id="stories-title" data-i18n="storiesTitle">Latest stories &amp; events</h2>
+          <p data-i18n="storiesDescription">New nights, good company, and a closer look at life at The Velvet Room.</p>
+        </div>
+        <div class="news-controls" role="group" aria-label="Story carousel controls" data-i18n-aria="storiesControlsLabel">
+          <button class="news-arrow" type="button" data-news-direction="-1" aria-label="Previous stories" data-i18n-aria="storiesPrevious" aria-controls="stories-carousel" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <button class="news-arrow" type="button" data-news-direction="1" aria-label="Next stories" data-i18n-aria="storiesNext" aria-controls="stories-carousel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14m-7-7 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="note" data-i18n="storiesNote">Sample stories—replace the images, headlines, and text with your own event news.</p>
+      <div class="news-carousel" id="stories-carousel" role="region" aria-label="Latest stories &amp; events" data-i18n-aria="storiesTitle" tabindex="0">
+        <article class="news-card">
+          <img src="https://media.tenor.com/fyiAi14sNZoAAAAd/band-friends.gif" alt="A small acoustic band playing guitars and keyboard together" data-i18n-alt="story1ImageAlt" loading="lazy">
+          <div class="news-card-copy">
+            <span class="news-category" data-i18n="story1Category">Live band · Sample event</span>
+            <h3 data-i18n="story1Title">Acoustic nights at the lounge</h3>
+            <p class="news-teaser" data-i18n="story1Teaser">Live guitars and keys, handcrafted cocktails, and a relaxed, intimate atmosphere.</p>
+            <details>
+              <summary data-i18n="storiesReadMore">Read more</summary>
+              <p data-i18n="story1Body">Settle in for a live set from a modern acoustic band, with guitars, keys, and signature drinks. Add the performers, event date, and booking details here before publishing.</p>
+            </details>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="The warmly lit interior of a cocktail bar" data-i18n-alt="story2ImageAlt" loading="lazy">
+          <div class="news-card-copy">
+            <span class="news-category" data-i18n="story2Category">Behind the bar · Sample story</span>
+            <h3 data-i18n="story2Title">The art of the signature pour</h3>
+            <p class="news-teaser" data-i18n="story2Teaser">Discover the flavors and inspiration behind our house cocktail collection.</p>
+            <details>
+              <summary data-i18n="storiesReadMore">Read more</summary>
+              <p data-i18n="story2Body">A great cocktail begins with thoughtful ingredients and a little imagination. Use this space to introduce a favorite drink, its ingredients, and the story behind it.</p>
+            </details>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Friends celebrating together at an evening gathering" data-i18n-alt="story3ImageAlt" loading="lazy">
+          <div class="news-card-copy">
+            <span class="news-category" data-i18n="story3Category">Lounge life · Sample story</span>
+            <h3 data-i18n="story3Title">A weekend to remember</h3>
+            <p class="news-teaser" data-i18n="story3Teaser">Good company, glowing lights, and a reason to make the evening last.</p>
+            <details>
+              <summary data-i18n="storiesReadMore">Read more</summary>
+              <p data-i18n="story3Body">Gather your friends and make the lounge your own for the evening. Add details about your upcoming event, special menu, or group reservations here.</p>
+            </details>
+          </div>
+        </article>
+        <article class="news-card">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A crowd enjoying a live music event" data-i18n-alt="story4ImageAlt" loading="lazy">
+          <div class="news-card-copy">
+            <span class="news-category" data-i18n="story4Category">DJ night · Sample event</span>
+            <h3 data-i18n="story4Title">Late-night DJ sessions</h3>
+            <p class="news-teaser" data-i18n="story4Teaser">Guest DJs, feel-good sets, and cocktails that keep the evening flowing.</p>
+            <details>
+              <summary data-i18n="storiesReadMore">Read more</summary>
+              <p data-i18n="story4Body">Join us for a late-night lounge session with guest DJs and a dance-floor-ready soundtrack. Add the event date, DJ lineup, and reservation details here before publishing.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+      <section class="event-calendar" id="event-calendar" aria-labelledby="event-calendar-title">
+        <div class="event-calendar-header">
+          <div>
+            <span class="eyebrow" data-i18n="calendarEyebrow">Mark your calendar</span>
+            <h3 id="event-calendar-title" data-i18n="calendarTitle">Three months of events</h3>
+            <p data-i18n="calendarDescription">Find live music nights and morning offers at a glance.</p>
+          </div>
+          <div class="event-calendar-tools">
+            <p class="event-calendar-legend"><span class="event-calendar-legend-mark" aria-hidden="true"></span><span data-i18n="calendarLegend">Events &amp; offers</span></p>
+            <div class="event-calendar-controls" role="group" aria-label="Calendar controls" data-i18n-aria="calendarControlsLabel">
+              <button class="news-arrow" type="button" data-calendar-direction="-1" aria-label="Previous month" data-i18n-aria="calendarPrevious" aria-controls="event-calendar-grid" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                </svg>
+              </button>
+              <button class="news-arrow" type="button" data-calendar-direction="1" aria-label="Next month" data-i18n-aria="calendarNext" aria-controls="event-calendar-grid">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="event-calendar-grid" id="event-calendar-grid" role="region" aria-label="Upcoming events for the next three months" data-i18n-aria="calendarRegion"></div>
+        <p class="note event-calendar-note" data-i18n="calendarNote">Sample event dates—confirm details with the lounge before publishing.</p>
+      </section>
+    </section>
+
+    <section class="experience" aria-labelledby="experience-title">
+      <img
+        src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+        alt="A carefully prepared cocktail served at a softly lit bar"
+        data-i18n-alt="experienceImageAlt"
+        loading="lazy"
+      >
+      <div class="experience-copy">
+        <span class="eyebrow" data-i18n="experienceEyebrow">Make an evening of it</span>
+        <h2 class="section-heading" id="experience-title"><span data-i18n="experienceTitleFirst">Good drinks.</span><br><span data-i18n="experienceTitleSecond">Better company.</span></h2>
+        <p data-i18n="experienceDescription">Settle into the booth, order one more round, and let the night find its own pace. Our menu is a sample and can be tailored to your bar.</p>
+        <div class="experience-form-actions">
+          <button class="button" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-panel" data-i18n="contactButton">Contact us</button>
+          <button class="button" id="reservation-toggle" type="button" aria-expanded="false" aria-controls="reservation-panel" data-i18n="reservationButton">Make a reservation</button>
+        </div>
+        <div class="form-panel" id="contact-panel" hidden>
+          <p class="form-notice" data-i18n="contactNotice">Demo contact form only; it is not connected to a messaging service. Details are not sent or saved.</p>
+          <form id="contact-form">
+            <div class="form-fields">
+              <div class="form-field">
+                <label for="contact-name" data-i18n="contactNameLabel">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="contact-info" data-i18n="contactInfoLabel">Email or phone</label>
+                <input id="contact-info" name="contact" type="text" required>
+              </div>
+              <div class="form-field full-width">
+                <label for="contact-message" data-i18n="contactMessageLabel">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required></textarea>
+              </div>
+            </div>
+            <button class="button" type="submit" data-i18n="contactSubmit">Send message</button>
+            <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden data-i18n="contactStatus">This form is not connected; your message has not been sent.</p>
+          </form>
+        </div>
+        <div class="form-panel" id="reservation-panel" hidden>
+          <p class="form-notice" data-i18n="reservationNotice">Demo reservation form only; it is not connected to a booking service. Details are not sent or saved.</p>
+          <form id="reservation-form">
+            <div class="form-fields">
+              <div class="form-field">
+                <label for="reservation-name" data-i18n="reservationNameLabel">Name</label>
+                <input id="reservation-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="reservation-phone" data-i18n="reservationPhoneLabel">Phone number</label>
+                <input id="reservation-phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+              <div class="form-field">
+                <label for="reservation-date" data-i18n="reservationDateLabel">Date</label>
+                <input id="reservation-date" name="date" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="reservation-time" data-i18n="reservationTimeLabel">Time</label>
+                <input id="reservation-time" name="time" type="time" required>
+              </div>
+              <div class="form-field full-width">
+                <label for="reservation-guests" data-i18n="reservationGuestsLabel">Number of guests</label>
+                <input id="reservation-guests" name="guests" type="number" min="1" max="20" value="2" required>
+              </div>
+            </div>
+            <button class="button" type="submit" data-i18n="reservationSubmit">Submit reservation request</button>
+            <p class="form-status" id="reservation-status" role="status" aria-live="polite" hidden data-i18n="reservationStatus">This form is not connected; your request has not been sent.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <p class="note" data-i18n="menuNote">Sample menu and prices shown for design purposes. Please ask about ingredients and dietary needs.</p>
+  </main>
+
+  <a class="floating-contact" href="#contact" aria-label="Contact us" data-i18n-aria="floatingContact" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7 4h3l1.5 4-2 1.5c1.2 2.4 3.2 4.4 5.6 5.6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A14.6 14.6 0 0 1 5 7c0-1.7.7-3 2-3Z"></path>
+    </svg>
+  </a>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" data-i18n-aria="backToTop" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <footer id="contact">
+    <strong>The Velvet Room</strong>
+    <p class="footer-contact-heading" data-i18n="footerContactLabel">Contact</p>
+    <div class="footer-contact" aria-label="Contact" data-i18n-aria="footerContactLabel">
+      <a class="footer-contact-link" href="viber://chat?number=%2B3876XXXXXXX" aria-label="Contact us on Viber" data-i18n-aria="footerViberLabel">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4h3l1.5 4-2 1.5c1.2 2.4 3.2 4.4 5.6 5.6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A14.6 14.6 0 0 1 5 7c0-1.7.7-3 2-3Z"></path>
+          <path d="M14 4.5a6 6 0 0 1 5.5 5.5M14.5 7.5a3 3 0 0 1 2.5 2.5"></path>
+        </svg>
+        <span>+387 6X XXX XXX</span>
+      </a>
+      <a class="footer-contact-link" href="https://m.me/your-page" target="_blank" rel="noopener noreferrer" aria-label="Message us on Messenger" data-i18n-aria="footerMessengerLabel">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11.5a9 9 0 0 1 18 0c0 5-4 8.5-9 8.5-1.2 0-2.4-.2-3.4-.7L4 21l.9-3.5A8 8 0 0 1 3 11.5Z"></path>
+          <path d="m7.5 14 3.5-4 2.5 2 3-2-3.5 4-2.5-2-3 2Z"></path>
+        </svg>
+        <span>Messenger</span>
+      </a>
+    </div>
+    <div class="footer-address">
+      <a class="footer-contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ferhadija%2012%2C%2071000%20Sarajevo%2C%20Bosnia%20and%20Herzegovina" target="_blank" rel="noopener noreferrer" aria-label="Open sample address in Google Maps" data-i18n-aria="footerMapLabel">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"></path>
+          <path d="M9 3v15M15 6v15"></path>
+        </svg>
+        <span>Ferhadija 12, 71000 Sarajevo</span>
+      </a>
+    </div>
+    <p data-i18n="footerTagline">Warm light. Good spirits. Open late.</p>
+    <div class="footer-socials" role="group" aria-label="Social media" data-i18n-aria="footerSocialLabel">
+      <a class="footer-social-link" href="https://www.facebook.com/your-page" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-i18n-aria="footerFacebookLabel">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M13.5 20v-7h2.3l.4-2.7h-2.7V8.6c0-.8.3-1.3 1.4-1.3h1.4V4.9c-.5-.1-1.3-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8v1.8H8v2.7h2.4v7"></path>
+        </svg>
+      </a>
+      <a class="footer-social-link" href="https://www.instagram.com/your-page/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-aria="footerInstagramLabel">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.8" r=".7"></circle>
+        </svg>
+      </a>
+      <a class="footer-social-link" href="https://www.tiktok.com/@your-page" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-i18n-aria="footerTikTokLabel">
+        <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 4v10.5a4.5 4.5 0 1 1-4-4.5"></path>
+          <path d="M14 4c.5 2.3 2 3.8 4.5 4.3"></path>
+        </svg>
+      </a>
+    </div>
+    <p class="footer-contact-note" data-i18n="footerContactNote">Sample contact details, address, and profile links—replace these before publishing.</p>
+  </footer>
+  <script>
+    const bosnianText = {
+      navLabel: "Glavna navigacija",
+      languageLabel: "Odaberite jezik",
+      navHookah: "Nargila",
+      navCocktails: "Kokteli",
+      navWine: "Vino i pivo",
+      navBites: "Mala jela",
+      navCoffee: "Kafa i slastice",
+      heroEyebrow: "Večer za pamćenje",
+      heroTitleFirst: "Ostanite",
+      heroTitleSecond: "do kasno.",
+      heroDescription: "Nargila s potpisom kuće, pažljivo pripremljeni kokteli, intimna atmosfera i nešto ukusno za podijeliti.",
+      exploreMenu: "Pogledajte meni",
+      heroEvents: "Događaji",
+      introEyebrow: "Za šankom",
+      introTitle: "Mali užici",
+      introDescription: "Klasični kokteli i kućni favoriti, stvoreni za duge večeri i dobro društvo.",
+      galleryEyebrow: "Pogledajte unutra",
+      galleryTitle: "Pronađite svoj kutak",
+      galleryDescription: "Zavirite u prostor i pronađite mjesto za opuštanje.",
+      galleryControls: "Kontrole galerije",
+      galleryPrevious: "Prethodne fotografije",
+      galleryNext: "Sljedeće fotografije",
+      gallery1ImageAlt: "Toplo osvijetljen lounge s intimnim mjestima za sjedenje",
+      gallery1Title: "Kutak uz svijeće",
+      gallery1Description: "Topla jantarna svjetlost i intimna mjesta za mirnu večer.",
+      gallery2ImageAlt: "Prozračna unutrašnjost kafića s ciglenim zidovima i drvenim stolovima",
+      gallery2Title: "Prozračna trpezarija",
+      gallery2Description: "Prozračan prostor, zidovi od cigle i mnogo mjesta za opuštanje.",
+      gallery3ImageAlt: "Lounge prostor sa stolovima pripremljenim za večer",
+      gallery3Title: "Okupite društvo",
+      gallery3Description: "Uživajte s prijateljima pod svjetlom visećih lampi.",
+      gallery4ImageAlt: "Ugodna unutrašnjost restorana sa skrovitim mjestom za sjedenje",
+      gallery4Title: "Skriveni separe",
+      gallery4Description: "Mirno mjesto za razgovor, koktele i još jednu pjesmu.",
+      cocktailImageAlt: "Šareni kokteli posluženi u baru",
+      cocktailsTitle: "Kućni kokteli",
+      cocktailsTagline: "Malo čarolije",
+      cocktail1Name: "Velvet Old Fashioned",
+      cocktail1Description: "Raženi viski, javorov sirup, aromatični bitter i narandža",
+      cocktail2Name: "Ponoćni martini",
+      cocktail2Description: "Votka, espresso, liker od kafe i kakao",
+      cocktail3Name: "Ruzmarin 75",
+      cocktail3Description: "Džin, limun, sirup od ruzmarina i pjenušavo vino",
+      cocktail4Name: "Spritz zlatnog sata",
+      cocktail4Description: "Gorka narandža, zova, pjenušavo vino i soda",
+      wineImageAlt: "Čaše vina spremne za posluživanje",
+      wineTitle: "Vino i pivo",
+      wineTagline: "Nazdravimo večeri",
+      wine1Name: "Prosecco, Veneto",
+      wine1Description: "Svježa kruška i bijela breskva · čaša",
+      wine2Name: "Pinot Noir, Willamette",
+      wine2Description: "Crvena trešnja i blagi začini · čaša",
+      wine3Name: "Chardonnay, Sonoma",
+      wine3Description: "Citrusi, voćne note i blagi hrast · čaša",
+      wine4Name: "Lokalni craft lager",
+      wine4Description: "Čisto, osvježavajuće i pitko · točeno",
+      bitesImageAlt: "Čokoladna torta za desert",
+      bitesTitle: "Za dijeljenje",
+      bitesTagline: "Stvoreno za dijeljenje",
+      bite1ImageAlt: "Hrskavi pomfrit s tartufima i začinskim biljem",
+      bite2ImageAlt: "Burrata s paradajzom i svježim bosiljkom",
+      bite3ImageAlt: "Tartar od bifteka sa žumancem i hrskavim tostom",
+      bite4ImageAlt: "Čokoladni fondant poslužen s kremom",
+      bite1Name: "Pomfrit s tartufima",
+      bite1Description: "Parmezan, začinsko bilje, aioli od pečenog bijelog luka",
+      bite2Name: "Burrata i sezonsko voće",
+      bite2Description: "Grilovani hljeb s kiselim tijestom, bosiljak, odležani balzamiko",
+      bite3Name: "Tartar od bifteka",
+      bite3Description: "Kapari, ljutika, sušeno žumance i hrskavi tost",
+      bite4Name: "Čokoladni fondant",
+      bite4Description: "Topla tamna čokolada, krema od vanilije i morska so",
+      zeroImageAlt: "Bezalkoholni napici sa svježim voćem",
+      zeroTitle: "Bezalkoholna pića",
+      zeroTagline: "Svježe i osvježavajuće",
+      zero1Name: "Vrtni tonik",
+      zero1Description: "Krastavac, limeta, vrtno bilje i tonik",
+      zero2Name: "Pjenušava kruška sa začinima",
+      zero2Description: "Kruška, đumbir, limun i gazirana voda",
+      zero3Name: "Večernji sjaj",
+      zero3Description: "Crvena narandža, hibiskus, vanilija i soda",
+      zero4Name: "Spritz od lavande i limuna",
+      zero4Description: "Limun, sirup od lavande, svježa menta i gazirana voda",
+      coffeeImageAlt: "Šoljica svježe pripremljene kafe",
+      coffeeTitle: "Kafa i slastice",
+      coffeeTagline: "Slatki trenuci",
+      coffee1Name: "Bosanska kafa",
+      coffee1Description: "Polako pripremljena kafa, poslužena uz rahat lokum",
+      coffee2Name: "Espresso",
+      coffee2Description: "Kratka, intenzivna kafa",
+      coffee3Name: "Tufahija",
+      coffee3Description: "Jabuka punjena orasima, uz kremu od vanilije",
+      coffee4Name: "Kolač dana",
+      coffee4Description: "Domaći kolač sa sezonskim voćem",
+      juiceImageAlt: "Svježe cijeđeni sok poslužen s voćem",
+      juiceTitle: "Prirodni svježi sokovi",
+      juiceTagline: "Svježe i poletno",
+      mostPopular: "Najpopularnije",
+      juice1Name: "Svježi sok od narandže",
+      juice1Description: "Svježe cijeđen po narudžbi",
+      juice2Name: "Sok od zelene jabuke",
+      juice2Description: "Osvježavajući, svježe cijeđen sok od zelenih jabuka",
+      juice3Name: "Sok od nara",
+      juice3Description: "Svježe cijeđen nar",
+      juice4Name: "Sok od mrkve i đumbira",
+      juice4Description: "Svježe cijeđena mrkva, jabuka i đumbir",
+      sarajevoArtTitle: "Zlatna linijska ilustracija sarajevske panorame",
+      hookahGraphicTitle: "Ilustracija nargile",
+      hookahGraphicDescription: "Detaljna nargila s keramičkom lulom, metalnom cijevi, crijevom, staklenom vazom, dimom i mjehurićima.",
+      hookahEyebrow: "Udobno se smjestite",
+      hookahTitle: "Nargila lounge",
+      hookahDescription: "Odaberite klasičnu aromu ili zatražite kućnu mješavinu. Svaka sesija uključuje svježe pripremljenu nargilu i posluživanje.",
+      hookah1Name: "Klasična sesija",
+      hookah1Description: "Izbor kućnih aroma",
+      hookah2Name: "Kućna mješavina",
+      hookah2Description: "Pažljivo odabrana kombinacija dvije arome",
+      hookah3Name: "Premium izbor",
+      hookah3Description: "Izbor premium aroma",
+      hookahLegalNote: "Primjer cijena. Dostupno samo osobama zakonske dobi za pušenje; poštujte lokalne propise.",
+      experienceImageAlt: "Pažljivo pripremljen koktel u intimno osvijetljenom baru",
+      experienceEyebrow: "Uživajte u večeri",
+      experienceTitleFirst: "Dobro piće.",
+      experienceTitleSecond: "Još bolje društvo.",
+      experienceDescription: "Smjestite se u separe, naručite još jednu rundu i prepustite večeri da teče svojim ritmom. Ovo je ogledni meni koji se može prilagoditi vašem baru.",
+      storiesEyebrow: "Iz loungea",
+      storiesTitle: "Novosti i događaji",
+      storiesDescription: "Nove večeri, dobro društvo i priče iz The Velvet Rooma.",
+      storiesControlsLabel: "Kontrole vrtuljka priča",
+      storiesPrevious: "Prethodne priče",
+      storiesNext: "Sljedeće priče",
+      storiesNote: "Primjeri priča — zamijenite slike, naslove i tekst svojim vijestima o događajima.",
+      storiesReadMore: "Pročitaj više",
+      story1ImageAlt: "Mali akustični bend svira gitare i klavijature",
+      story1Category: "Bend uživo · primjer događaja",
+      story1Title: "Akustično veče u loungeu",
+      story1Teaser: "Gitare i klavijature uživo, ručno pripremljeni kokteli i opuštena intimna atmosfera.",
+      story1Body: "Uživajte u nastupu savremenog akustičnog benda uz gitare, klavijature i koktele kuće. Prije objave dodajte imena izvođača, datum događaja i detalje za rezervaciju.",
+      story2ImageAlt: "Toplo osvijetljen enterijer koktel-bara",
+      story2Category: "Iza šanka · ogledna priča",
+      story2Title: "Umijeće koktela kuće",
+      story2Teaser: "Otkrijte okuse i inspiraciju iza naše kolekcije koktela kuće.",
+      story2Body: "Sjajan koktel počinje pažljivo odabranim sastojcima i dozom mašte. Predstavite omiljeno piće, njegove sastojke i priču koja stoji iza njega.",
+      story3ImageAlt: "Prijatelji zajedno slave na večernjem druženju",
+      story3Category: "Život u loungeu · ogledna priča",
+      story3Title: "Vikend za pamćenje",
+      story3Teaser: "Dobro društvo, blistava svjetla i razlog da večer potraje.",
+      story3Body: "Okupite prijatelje i provedite veče u našem loungeu. Ovdje dodajte detalje o predstojećem događaju, posebnom meniju ili grupnim rezervacijama.",
+      story4ImageAlt: "Publika uživa na muzičkom događaju",
+      story4Category: "DJ večer · ogledni događaj",
+      story4Title: "DJ sesije do kasno",
+      story4Teaser: "Gostujući DJ-evi, ritmovi za dobro raspoloženje i kokteli uz koje večer traje duže.",
+      story4Body: "Pridružite nam se na večernjem lounge programu uz gostujuće DJ-eve i muziku za ples. Prije objave dodajte datum događaja, imena DJ-eva i detalje za rezervaciju.",
+      calendarEyebrow: "Zabilježite datum",
+      calendarTitle: "Tri mjeseca događaja",
+      calendarDescription: "Pronađite večeri žive muzike i jutarnje ponude na jednom mjestu.",
+      calendarLegend: "Događaji i ponude",
+      calendarControlsLabel: "Kontrole kalendara",
+      calendarPrevious: "Prethodni mjesec",
+      calendarNext: "Sljedeći mjesec",
+      calendarRegion: "Događaji u naredna tri mjeseca",
+      calendarNote: "Primjeri datuma događaja — potvrdite detalje s lounge barom prije objave.",
+      calendarLiveLabel: "Večernji događaj",
+      calendarEmpty: "Ovaj mjesec nema nadolazećih događaja.",
+      calendarAcousticTitle: "Akustična koncertna večer",
+      calendarAcousticDescription: "Uživajte u akustičnoj muzici uživo, kućnim pićima i ugodnoj atmosferi.",
+      calendarDjTitle: "DJ večer do kasno",
+      calendarDjDescription: "Gostujući DJ-evi i omiljeni ritmovi za dugu večer.",
+      calendarJazzTitle: "Večer jazza uživo",
+      calendarJazzDescription: "Ugodna večer jazza uživo i pažljivo pripremljenih pića.",
+      calendarSingerTitle: "Veče pjevača uživo",
+      calendarSingerDescription: "Uživajte u snažnim vokalima, muzici uživo i opuštenoj atmosferi lounge bara.",
+      calendarWednesdayLiveTitle: "Srijedom: vokali uživo",
+      calendarWednesdayLiveDescription: "Uživajte u muzici uživo i intimnoj atmosferi lounge bara sredinom sedmice.",
+      calendarThursdayDjTitle: "DJ večer četvrtkom",
+      calendarThursdayDjDescription: "Gostujući DJ-evi uz opuštene setove i energiju lounge bara do kasno.",
+      calendarSaturdayBandTitle: "Bend uživo subotom",
+      calendarSaturdayBandDescription: "Proslavite vikend uz muziku uživo i pića s potpisom kuće.",
+      contactButton: "Kontaktirajte nas",
+      contactNotice: "Ovo je ogledni kontakt obrazac i nije povezan sa servisom za slanje poruka. Podaci se ne šalju niti pohranjuju.",
+      contactNameLabel: "Ime",
+      contactInfoLabel: "E-mail ili telefon",
+      contactMessageLabel: "Poruka",
+      contactSubmit: "Pošalji poruku",
+      contactStatus: "Obrazac nije povezan; vaša poruka nije poslana.",
+      reservationButton: "Rezervišite sto",
+      reservationNotice: "Ovo je ogledni obrazac i nije povezan sa sistemom za rezervacije. Podaci se ne šalju niti pohranjuju.",
+      reservationNameLabel: "Ime",
+      reservationPhoneLabel: "Broj telefona",
+      reservationDateLabel: "Datum",
+      reservationTimeLabel: "Vrijeme",
+      reservationGuestsLabel: "Broj gostiju",
+      reservationSubmit: "Pošalji zahtjev za rezervaciju",
+      reservationStatus: "Obrazac nije povezan; vaš zahtjev nije poslan.",
+      menuNote: "Meni i cijene su ogledni. Za sastojke i prehrambene potrebe pitajte osoblje.",
+      footerTagline: "Toplo svjetlo. Dobra pića. Do kasno.",
+      footerContactLabel: "Kontakt",
+      floatingContact: "Kontaktirajte nas",
+      backToTop: "Na vrh stranice",
+      footerMapLabel: "Otvori oglednu adresu u Google mapama",
+      footerViberLabel: "Kontaktirajte nas na Viberu",
+      footerMessengerLabel: "Pišite nam na Messengeru",
+      footerSocialLabel: "Društvene mreže",
+      footerFacebookLabel: "Facebook",
+      footerInstagramLabel: "Instagram",
+      footerTikTokLabel: "TikTok",
+      footerContactNote: "Kontakt-podaci, adresa i linkovi su ogledni; zamijenite ih prije objave."
+    };
+
+    const turkishText = {
+      navLabel: "Ana gezinme",
+      languageLabel: "Dil seçin",
+      navHookah: "Nargile",
+      navCocktails: "Kokteyller",
+      navWine: "Şarap ve bira",
+      navBites: "Atıştırmalıklar",
+      navCoffee: "Kahve ve tatlılar",
+      heroEyebrow: "Güzel bir akşam",
+      heroTitleFirst: "Biraz daha",
+      heroTitleSecond: "kalın.",
+      heroDescription: "Özel nargileler, özenle hazırlanan kokteyller, mum ışığında köşeler ve paylaşmaya değer lezzetler.",
+      exploreMenu: "Menüyü keşfedin",
+      heroEvents: "Etkinlikler",
+      introEyebrow: "Barda",
+      introTitle: "Küçük bir keyif",
+      introDescription: "Uzun akşamlar ve güzel sohbetler için klasik içkiler ve ev favorileri.",
+      galleryEyebrow: "İçeriden bir bakış",
+      galleryTitle: "Kendinize bir köşe bulun",
+      galleryDescription: "İçeriye göz atın ve rahatça vakit geçireceğiniz yeri keşfedin.",
+      galleryControls: "Galeri kontrolleri",
+      galleryPrevious: "Önceki fotoğraflar",
+      galleryNext: "Sonraki fotoğraflar",
+      gallery1ImageAlt: "Samimi oturma alanlarına sahip sıcak ışıklı lounge",
+      gallery1Title: "Mum ışığında bir köşe",
+      gallery1Description: "Sakin bir akşam için yumuşak amber ışık ve samimi oturma alanı.",
+      gallery2ImageAlt: "Tuğla duvarlı ve ahşap masalı ferah kafe iç mekânı",
+      gallery2Title: "Aydınlık yemek salonu",
+      gallery2Description: "Ferah bir ortam, dokulu tuğla duvarlar ve keyifle vakit geçirmek için alan.",
+      gallery3ImageAlt: "Akşam için hazırlanmış masalarıyla lounge",
+      gallery3Title: "Bir araya gelin",
+      gallery3Description: "Sarkıt lambaların yumuşak ışığında arkadaşlarınızla keyif yapın.",
+      gallery4ImageAlt: "Köşede sakin oturma alanı bulunan rahat restoran",
+      gallery4Title: "Gizli bir loca",
+      gallery4Description: "Sohbet, kokteyller ve bir şarkı daha için sakin bir köşe.",
+      cocktailImageAlt: "Barda servis edilen renkli kokteyller",
+      cocktailsTitle: "Özel kokteyller",
+      cocktailsTagline: "Biraz ışıltı",
+      cocktail1Name: "Velvet Old Fashioned",
+      cocktail1Description: "Çavdar viskisi, akçaağaç şurubu, aromatik bitter ve portakal",
+      cocktail2Name: "Gece Yarısı Martini",
+      cocktail2Description: "Votka, espresso, kahve likörü ve kakao",
+      cocktail3Name: "Biberiyeli 75",
+      cocktail3Description: "Cin, limon, biberiye şurubu ve köpüklü şarap",
+      cocktail4Name: "Altın Saat Spritz",
+      cocktail4Description: "Acı portakal, mürver çiçeği, köpüklü şarap ve soda",
+      wineImageAlt: "Servise hazır şarap kadehleri",
+      wineTitle: "Şarap ve bira",
+      wineTagline: "Bu geceye şerefe",
+      wine1Name: "Prosecco, Veneto",
+      wine1Description: "Canlı armut ve beyaz şeftali · kadeh",
+      wine2Name: "Pinot Noir, Willamette",
+      wine2Description: "Kırmızı kiraz ve yumuşak baharat · kadeh",
+      wine3Name: "Chardonnay, Sonoma",
+      wine3Description: "Narenciye, bahçe meyveleri ve hafif meşe · kadeh",
+      wine4Name: "Yerel craft lager",
+      wine4Description: "Temiz, ferah ve kolay içimli · fıçı",
+      bitesImageAlt: "Tatlı olarak servis edilen çikolatalı pasta",
+      bitesTitle: "Paylaşmalıklar",
+      bitesTagline: "Paylaşmak için",
+      bite1ImageAlt: "Otlu çıtır trüflü patates kızartması",
+      bite2ImageAlt: "Domates ve taze fesleğenli burrata",
+      bite3ImageAlt: "Yumurta sarısı ve kızarmış ekmekle dana tartar",
+      bite4ImageAlt: "Kremayla servis edilen çikolatalı fondan",
+      bite1Name: "Trüflü patates kızartması",
+      bite1Description: "Parmesan, otlar ve közlenmiş sarımsaklı aioli",
+      bite2Name: "Burrata ve mevsim meyveleri",
+      bite2Description: "Izgara ekşi mayalı ekmek, fesleğen ve yıllandırılmış balzamik",
+      bite3Name: "Steak tartar",
+      bite3Description: "Kapari, arpacık soğanı, kurutulmuş yumurta sarısı ve çıtır ekmek",
+      bite4Name: "Çikolatalı fondan",
+      bite4Description: "Sıcak bitter çikolata, vanilya kreması ve deniz tuzu",
+      zeroImageAlt: "Taze meyveli renkli alkolsüz içecekler",
+      zeroTitle: "Alkolsüz",
+      zeroTagline: "Ferah ve keyifli",
+      zero1Name: "Bahçe Tonik",
+      zero1Description: "Salatalık, lime, taze otlar ve tonik",
+      zero2Name: "Baharatlı Armut Fizz",
+      zero2Description: "Armut, zencefil, limon ve maden suyu",
+      zero3Name: "Gün Batımı",
+      zero3Description: "Kan portakalı, hibiskus, vanilya ve soda",
+      zero4Name: "Lavantalı limon spritz",
+      zero4Description: "Limon, lavanta şurubu, taze nane ve soda",
+      coffeeImageAlt: "Yeni demlenmiş bir fincan kahve",
+      coffeeTitle: "Kahve ve tatlılar",
+      coffeeTagline: "Tatlı bir an",
+      coffee1Name: "Bosna kahvesi",
+      coffee1Description: "Yavaşça demlenir, lokum eşliğinde servis edilir",
+      coffee2Name: "Espresso",
+      coffee2Description: "Yoğun ve kısa bir kahve",
+      coffee3Name: "Tufahija",
+      coffee3Description: "Ceviz dolgulu elma ve vanilya kreması",
+      coffee4Name: "Günün tatlısı",
+      coffee4Description: "Mevsim meyveleriyle hazırlanan ev yapımı kek",
+      juiceImageAlt: "Meyveyle servis edilen taze sıkılmış meyve suyu",
+      juiceTitle: "Taze doğal meyve suları",
+      juiceTagline: "Taze ve enerji dolu",
+      mostPopular: "En popüler",
+      juice1Name: "Taze portakal suyu",
+      juice1Description: "Sipariş üzerine taze sıkılır",
+      juice2Name: "Yeşil elma suyu",
+      juice2Description: "Ferahlatıcı, taze sıkılmış yeşil elma",
+      juice3Name: "Nar suyu",
+      juice3Description: "Taze sıkılmış nar",
+      juice4Name: "Havuç-zencefil suyu",
+      juice4Description: "Taze sıkılmış havuç, elma ve zencefil",
+      sarajevoArtTitle: "Saraybosna silüetinin altın çizgi illüstrasyonu",
+      hookahGraphicTitle: "Dekoratif nargile illüstrasyonu",
+      hookahGraphicDescription: "Seramik lüleli, cilalı metal gövdeli, kıvrımlı hortumlu, cam hazneli; dumanı ve yükselen kabarcıkları olan detaylı bir nargile.",
+      hookahEyebrow: "Rahatınıza bakın",
+      hookahTitle: "Nargile salonu",
+      hookahDescription: "Klasik bir aroma seçin ya da ekibimizden özel karışım isteyin. Her servis taze kurulum ve servis içerir.",
+      hookah1Name: "Klasik servis",
+      hookah1Description: "Ev aromalarından seçki",
+      hookah2Name: "Özel karışım",
+      hookah2Description: "Salonun seçtiği iki aromalı karışım",
+      hookah3Name: "Premium seçki",
+      hookah3Description: "Premium aroma seçkisi",
+      hookahLegalNote: "Fiyatlar örnektir. Yalnızca yasal tütün kullanma yaşındaki misafirlere sunulur; yerel mevzuata uyun.",
+      experienceImageAlt: "Yumuşak ışıklı bir barda özenle hazırlanmış kokteyl",
+      experienceEyebrow: "Akşamınızı güzelleştirin",
+      experienceTitleFirst: "Güzel içkiler.",
+      experienceTitleSecond: "Daha güzel sohbetler.",
+      experienceDescription: "Locanıza yerleşin, bir tur daha söyleyin ve akışına bırakın. Bu örnek menü barınıza göre uyarlanabilir.",
+      storiesEyebrow: "Salondan",
+      storiesTitle: "Haberler ve etkinlikler",
+      storiesDescription: "Yeni geceler, güzel sohbetler ve The Velvet Room'dan hikâyeler.",
+      storiesControlsLabel: "Hikâye kaydırıcısı kontrolleri",
+      storiesPrevious: "Önceki hikâyeler",
+      storiesNext: "Sonraki hikâyeler",
+      storiesNote: "Örnek hikâyeler — görselleri, başlıkları ve metinleri kendi etkinlik haberlerinizle değiştirin.",
+      storiesReadMore: "Devamını oku",
+      story1ImageAlt: "Küçük bir akustik grup gitar ve klavye çalıyor",
+      story1Category: "Canlı müzik grubu · örnek etkinlik",
+      story1Title: "Lounge'da akustik gece",
+      story1Teaser: "Canlı gitar ve klavye performansı, özenle hazırlanan kokteyller ve rahat, samimi bir atmosfer.",
+      story1Body: "Gitar ve klavye eşliğinde modern bir akustik grubun canlı performansını ve özel kokteylleri deneyimleyin. Yayınlamadan önce sanatçıların isimlerini, etkinlik tarihini ve rezervasyon bilgilerini ekleyin.",
+      story2ImageAlt: "Sıcak ışıklarla aydınlatılmış bir kokteyl barı",
+      story2Category: "Barın arkasından · örnek hikâye",
+      story2Title: "Özel kokteylin ustalığı",
+      story2Teaser: "Özel kokteyl koleksiyonumuzun tatlarını ve ilhamını keşfedin.",
+      story2Body: "Harika bir kokteyl, özenle seçilmiş malzemeler ve biraz hayal gücüyle başlar. Bu alanda favori bir içeceğinizi, malzemelerini ve hikâyesini tanıtın.",
+      story3ImageAlt: "Akşam buluşmasında birlikte kutlama yapan arkadaşlar",
+      story3Category: "Salon hayatı · örnek hikâye",
+      story3Title: "Unutulmaz bir hafta sonu",
+      story3Teaser: "Güzel sohbetler, parlayan ışıklar ve geceyi uzatmak için bir neden.",
+      story3Body: "Arkadaşlarınızı toplayın ve akşamı salonumuzda geçirin. Yaklaşan etkinliğiniz, özel menünüz veya grup rezervasyonları hakkındaki ayrıntıları buraya ekleyin.",
+      story4ImageAlt: "Bir müzik etkinliğinde eğlenen kalabalık",
+      story4Category: "DJ gecesi · örnek etkinlik",
+      story4Title: "Geceye uzanan DJ setleri",
+      story4Teaser: "Konuk DJ'ler, enerjik parçalar ve geceye eşlik eden kokteyller.",
+      story4Body: "Konuk DJ'ler ve dansa davet eden müziklerle dolu bir lounge gecesinde bize katılın. Yayınlamadan önce etkinlik tarihini, DJ kadrosunu ve rezervasyon bilgilerini ekleyin.",
+      calendarEyebrow: "Takviminize not edin",
+      calendarTitle: "Üç aylık etkinlik takvimi",
+      calendarDescription: "Canlı müzik gecelerini ve sabah fırsatlarını bir arada görün.",
+      calendarLegend: "Etkinlikler ve fırsatlar",
+      calendarControlsLabel: "Takvim kontrolleri",
+      calendarPrevious: "Önceki ay",
+      calendarNext: "Sonraki ay",
+      calendarRegion: "Önümüzdeki üç ayın etkinlikleri",
+      calendarNote: "Örnek etkinlik tarihleri; yayınlamadan önce salonla ayrıntıları doğrulayın.",
+      calendarLiveLabel: "Lounge gecesi",
+      calendarEmpty: "Bu ay için yaklaşan etkinlik yok.",
+      calendarAcousticTitle: "Akustik konser gecesi",
+      calendarAcousticDescription: "Canlı akustik müzik, özel içecekler ve samimi bir lounge atmosferi.",
+      calendarDjTitle: "Geceye uzanan DJ seti",
+      calendarDjDescription: "Konuk DJ'ler ve geceye eşlik eden enerjik parçalar.",
+      calendarJazzTitle: "Canlı caz gecesi",
+      calendarJazzDescription: "Canlı caz ve özenle hazırlanan içeceklerle samimi bir akşam.",
+      calendarSingerTitle: "Canlı vokal gecesi",
+      calendarSingerDescription: "Güçlü vokaller, canlı eşlik ve rahat bir lounge atmosferiyle keyifli bir akşam geçirin.",
+      calendarWednesdayLiveTitle: "Çarşamba canlı vokal gecesi",
+      calendarWednesdayLiveDescription: "Hafta ortasında canlı vokaller ve samimi lounge atmosferiyle keyifli bir akşam geçirin.",
+      calendarThursdayDjTitle: "Perşembe DJ gecesi",
+      calendarThursdayDjDescription: "Konuk DJ'ler rahat setleri ve geceye uzanan lounge enerjisini getiriyor.",
+      calendarSaturdayBandTitle: "Cumartesi canlı müzik grubu",
+      calendarSaturdayBandDescription: "Hafta sonunu canlı müzik ve özel içeceklerle kutlayın.",
+      contactButton: "Bize ulaşın",
+      contactNotice: "Bu yalnızca örnek bir iletişim formudur; mesaj gönderme hizmetine bağlı değildir. Bilgiler gönderilmez veya kaydedilmez.",
+      contactNameLabel: "Adınız",
+      contactInfoLabel: "E-posta veya telefon",
+      contactMessageLabel: "Mesaj",
+      contactSubmit: "Mesajı gönder",
+      contactStatus: "Bu form bağlı değildir; mesajınız gönderilmedi.",
+      reservationButton: "Rezervasyon yapın",
+      reservationNotice: "Bu yalnızca örnek bir formdur; rezervasyon sistemine bağlı değildir. Bilgiler gönderilmez veya kaydedilmez.",
+      reservationNameLabel: "Adınız",
+      reservationPhoneLabel: "Telefon numarası",
+      reservationDateLabel: "Tarih",
+      reservationTimeLabel: "Saat",
+      reservationGuestsLabel: "Misafir sayısı",
+      reservationSubmit: "Rezervasyon talebini gönder",
+      reservationStatus: "Bu form bağlı değildir; talebiniz gönderilmedi.",
+      menuNote: "Menü ve fiyatlar örnektir. İçerikler ve beslenme ihtiyaçları için lütfen ekibe danışın.",
+      footerTagline: "Sıcak ışık. Güzel içkiler. Geç saatlere kadar.",
+      footerContactLabel: "İletişim",
+      floatingContact: "Bize ulaşın",
+      backToTop: "Başa dön",
+      footerMapLabel: "Örnek adresi Google Haritalar'da aç",
+      footerViberLabel: "Viber üzerinden bize ulaşın",
+      footerMessengerLabel: "Messenger üzerinden mesaj gönderin",
+      footerSocialLabel: "Sosyal medya",
+      footerFacebookLabel: "Facebook",
+      footerInstagramLabel: "Instagram",
+      footerTikTokLabel: "TikTok",
+      footerContactNote: "İletişim bilgileri, adres ve bağlantılar örnektir; yayınlamadan önce güncelleyin."
+    };
+
+    const germanText = {
+      navLabel: "Hauptnavigation",
+      languageLabel: "Sprache auswählen",
+      navHookah: "Shisha",
+      navCocktails: "Cocktails",
+      navWine: "Wein & Bier",
+      navBites: "Kleine Gerichte",
+      navCoffee: "Kaffee & Süßes",
+      heroEyebrow: "Ein Abend, der bleibt",
+      heroTitleFirst: "Bleiben Sie",
+      heroTitleSecond: "noch länger.",
+      heroDescription: "Hausgemachte Shisha, sorgfältig gemixte Cocktails, Ecken im Kerzenlicht und Köstlichkeiten zum Teilen.",
+      exploreMenu: "Menü entdecken",
+      heroEvents: "Veranstaltungen",
+      introEyebrow: "An der Bar",
+      introTitle: "Ein kleiner Genuss",
+      introDescription: "Klassische Drinks und Favoriten des Hauses – für lange Abende und gute Gesellschaft.",
+      galleryEyebrow: "Ein Blick in die Lounge",
+      galleryTitle: "Finden Sie Ihren Lieblingsplatz",
+      galleryDescription: "Werfen Sie einen Blick hinein und entdecken Sie Ihren Platz zum Entspannen.",
+      galleryControls: "Galerie-Steuerung",
+      galleryPrevious: "Vorherige Fotos",
+      galleryNext: "Nächste Fotos",
+      gallery1ImageAlt: "Warm beleuchteter Loungebereich mit gemütlichen Sitzplätzen",
+      gallery1Title: "Eine Ecke im Kerzenlicht",
+      gallery1Description: "Sanftes, bernsteinfarbenes Licht und gemütliche Plätze für einen ruhigen Abend.",
+      gallery2ImageAlt: "Luftiger Café-Innenraum mit Backsteinwänden und Holztischen",
+      gallery2Title: "Der helle Gastraum",
+      gallery2Description: "Ein luftiger Raum, strukturierte Backsteinwände und viel Platz zum Verweilen.",
+      gallery3ImageAlt: "Loungebereich mit gedeckten Tischen für den Abend",
+      gallery3Title: "Zusammenkommen",
+      gallery3Description: "Genießen Sie den Abend mit Freunden im sanften Licht der Pendelleuchten.",
+      gallery4ImageAlt: "Gemütliches Restaurant mit einem ruhigen Sitzbereich",
+      gallery4Title: "Eine versteckte Nische",
+      gallery4Description: "Ein ruhiger Ort für Gespräche, Cocktails und noch ein Lied.",
+      cocktailImageAlt: "Bunte Cocktails an der Bar",
+      cocktailsTitle: "Cocktails des Hauses",
+      cocktailsTagline: "Ein Hauch Glanz",
+      cocktail1Name: "Velvet Old Fashioned",
+      cocktail1Description: "Roggenwhiskey, Ahornsirup, aromatische Bitter und Orange",
+      cocktail2Name: "Midnight Martini",
+      cocktail2Description: "Wodka, Espresso, Kaffeelikör und Kakao",
+      cocktail3Name: "Rosmarin 75",
+      cocktail3Description: "Gin, Zitrone, Rosmarinsirup und Schaumwein",
+      cocktail4Name: "Golden Hour Spritz",
+      cocktail4Description: "Bitterorange, Holunderblüte, Schaumwein und Soda",
+      wineImageAlt: "Servierfertige Weingläser",
+      wineTitle: "Wein & Bier",
+      wineTagline: "Auf den Abend",
+      wine1Name: "Prosecco, Venetien",
+      wine1Description: "Frische Birne, weißer Pfirsich · Glas",
+      wine2Name: "Pinot Noir, Willamette",
+      wine2Description: "Rote Kirsche, milde Gewürze · Glas",
+      wine3Name: "Chardonnay, Sonoma",
+      wine3Description: "Zitrus, Obstgartenfrüchte, dezente Eiche · Glas",
+      wine4Name: "Lokales Craft-Lager",
+      wine4Description: "Klar, frisch und süffig · vom Fass",
+      bitesImageAlt: "Schokoladenkuchen als Dessert",
+      bitesTitle: "Zum Teilen",
+      bitesTagline: "Zum Teilen gemacht",
+      bite1ImageAlt: "Knusprige Trüffel-Pommes mit Kräutern",
+      bite2ImageAlt: "Burrata mit Tomaten und frischem Basilikum",
+      bite3ImageAlt: "Rindertatar mit Eigelb und knusprigem Toast",
+      bite4ImageAlt: "Schokoladenfondant mit Creme serviert",
+      bite1Name: "Trüffel-Pommes",
+      bite1Description: "Parmesan, Kräuter und Aioli mit geröstetem Knoblauch",
+      bite2Name: "Burrata mit Steinobst",
+      bite2Description: "Gegrilltes Sauerteigbrot, Basilikum, gereifter Balsamico",
+      bite3Name: "Steak Tatar",
+      bite3Description: "Kapern, Schalotten, gepökeltes Eigelb und knuspriges Brot",
+      bite4Name: "Schokoladenfondant",
+      bite4Description: "Warme dunkle Schokolade, Vanillecreme und Meersalz",
+      zeroImageAlt: "Bunte alkoholfreie Getränke mit frischen Früchten",
+      zeroTitle: "Alkoholfrei",
+      zeroTagline: "Frisch & beschwingt",
+      zero1Name: "Garden Tonic",
+      zero1Description: "Gurke, Limette, Gartenkräuter und Tonic",
+      zero2Name: "Würziger Birnen-Fizz",
+      zero2Description: "Birne, Ingwer, Zitrone und Mineralwasser",
+      zero3Name: "Afterglow",
+      zero3Description: "Blutorange, Hibiskus, Vanille und Soda",
+      zero4Name: "Lavendel-Zitronen-Spritz",
+      zero4Description: "Zitrone, Lavendelsirup, frische Minze und Sprudelwasser",
+      coffeeImageAlt: "Eine Tasse frisch gebrühter Kaffee",
+      coffeeTitle: "Kaffee & Süßes",
+      coffeeTagline: "Ein süßer Moment",
+      coffee1Name: "Bosnischer Kaffee",
+      coffee1Description: "Langsam gebrüht, serviert mit Rahat Lokum",
+      coffee2Name: "Espresso",
+      coffee2Description: "Ein kräftiger, kurzer Kaffee",
+      coffee3Name: "Tufahija",
+      coffee3Description: "Mit Walnüssen gefüllter Apfel und Vanillecreme",
+      coffee4Name: "Kuchen des Tages",
+      coffee4Description: "Hausgemachter Kuchen mit saisonalen Früchten",
+      juiceImageAlt: "Frisch gepresster Saft mit Früchten serviert",
+      juiceTitle: "Frische natürliche Säfte",
+      juiceTagline: "Frisch & belebend",
+      mostPopular: "Am beliebtesten",
+      juice1Name: "Frischer Orangensaft",
+      juice1Description: "Frisch auf Bestellung gepresst",
+      juice2Name: "Grüner Apfelsaft",
+      juice2Description: "Erfrischend und frisch gepresst aus grünen Äpfeln",
+      juice3Name: "Granatapfelsaft",
+      juice3Description: "Frisch gepresster Granatapfel",
+      juice4Name: "Karotten-Ingwer-Saft",
+      juice4Description: "Frisch gepresste Karotten mit Apfel und Ingwer",
+      sarajevoArtTitle: "Goldene Linienillustration der Skyline von Sarajevo",
+      hookahGraphicTitle: "Dekorative Shisha-Illustration",
+      hookahGraphicDescription: "Eine detailreiche Shisha mit Keramikkopf, poliertem Metallschaft, gebogenem Schlauch, Glasbowl, aufsteigendem Rauch und Bläschen.",
+      hookahEyebrow: "Machen Sie es sich gemütlich",
+      hookahTitle: "Die Shisha-Lounge",
+      hookahDescription: "Wählen Sie ein klassisches Aroma oder fragen Sie nach einer Hausmischung. Jede Session umfasst einen frischen Aufbau und Service.",
+      hookah1Name: "Klassische Session",
+      hookah1Description: "Auswahl an Hausaromen",
+      hookah2Name: "Signature-Mischung",
+      hookah2Description: "Zwei Aromen, vom Haus zusammengestellt",
+      hookah3Name: "Premium-Auswahl",
+      hookah3Description: "Auswahl an Premium-Aromen",
+      hookahLegalNote: "Beispielpreise. Nur für Gäste im gesetzlich zulässigen Rauchalter; bitte beachten Sie die lokalen Vorschriften.",
+      experienceImageAlt: "Ein sorgfältig zubereiteter Cocktail in einer sanft beleuchteten Bar",
+      experienceEyebrow: "Machen Sie einen Abend daraus",
+      experienceTitleFirst: "Gute Drinks.",
+      experienceTitleSecond: "Noch bessere Gesellschaft.",
+      experienceDescription: "Machen Sie es sich in der Sitzecke bequem, bestellen Sie noch eine Runde und lassen Sie den Abend seinen eigenen Rhythmus finden. Diese Beispielkarte lässt sich an Ihre Bar anpassen.",
+      storiesEyebrow: "Aus der Lounge",
+      storiesTitle: "Neuigkeiten & Veranstaltungen",
+      storiesDescription: "Neue Abende, gute Gesellschaft und Geschichten aus dem The Velvet Room.",
+      storiesControlsLabel: "Steuerung des Geschichtenkarussells",
+      storiesPrevious: "Vorherige Geschichten",
+      storiesNext: "Nächste Geschichten",
+      storiesNote: "Beispielgeschichten – ersetzen Sie Bilder, Überschriften und Texte durch Ihre eigenen Veranstaltungsnews.",
+      storiesReadMore: "Mehr lesen",
+      story1ImageAlt: "Eine kleine Akustikband spielt gemeinsam Gitarre und Keyboard",
+      story1Category: "Liveband · Beispielveranstaltung",
+      story1Title: "Akustikabend in der Lounge",
+      story1Teaser: "Live-Gitarren und Keyboard, handgemachte Cocktails und eine entspannte, intime Atmosphäre.",
+      story1Body: "Genießen Sie einen Live-Auftritt einer modernen Akustikband mit Gitarren, Keyboard und Cocktails des Hauses. Ergänzen Sie vor der Veröffentlichung die Namen der Künstler, das Veranstaltungsdatum und Reservierungsdetails.",
+      story2ImageAlt: "Das warm beleuchtete Innere einer Cocktailbar",
+      story2Category: "Hinter der Bar · Beispielgeschichte",
+      story2Title: "Die Kunst des Signature-Drinks",
+      story2Teaser: "Entdecken Sie die Aromen und Inspiration hinter unserer Cocktailauswahl des Hauses.",
+      story2Body: "Ein großartiger Cocktail beginnt mit sorgfältig ausgewählten Zutaten und einer Prise Fantasie. Stellen Sie hier einen Lieblingsdrink, seine Zutaten und seine Geschichte vor.",
+      story3ImageAlt: "Freunde feiern gemeinsam bei einem abendlichen Treffen",
+      story3Category: "Loungeleben · Beispielgeschichte",
+      story3Title: "Ein unvergessliches Wochenende",
+      story3Teaser: "Gute Gesellschaft, stimmungsvolles Licht und ein Grund, den Abend zu verlängern.",
+      story3Body: "Versammeln Sie Ihre Freunde und verbringen Sie den Abend in unserer Lounge. Ergänzen Sie hier Details zu Ihrer nächsten Veranstaltung, einer besonderen Speisekarte oder Gruppenreservierungen.",
+      story4ImageAlt: "Ein Publikum genießt ein Live-Musik-Event",
+      story4Category: "DJ-Abend · Beispielveranstaltung",
+      story4Title: "DJ-Sets bis spät in die Nacht",
+      story4Teaser: "Gast-DJs, gute Beats und Cocktails, die den Abend in Schwung halten.",
+      story4Body: "Erleben Sie einen Lounge-Abend mit Gast-DJs und Musik, die zum Tanzen einlädt. Ergänzen Sie vor der Veröffentlichung das Veranstaltungsdatum, das DJ-Line-up und Reservierungsdetails.",
+      calendarEyebrow: "Im Kalender vormerken",
+      calendarTitle: "Drei Monate voller Events",
+      calendarDescription: "Entdecken Sie Live-Musikabende und Angebote am Morgen.",
+      calendarLegend: "Events & Angebote",
+      calendarControlsLabel: "Kalendersteuerung",
+      calendarPrevious: "Vorheriger Monat",
+      calendarNext: "Nächster Monat",
+      calendarRegion: "Veranstaltungen der nächsten drei Monate",
+      calendarNote: "Beispieltermine – bitte vor der Veröffentlichung mit der Lounge abstimmen.",
+      calendarLiveLabel: "Lounge-Abend",
+      calendarEmpty: "Diesen Monat stehen keine Veranstaltungen an.",
+      calendarAcousticTitle: "Akustik-Konzertabend",
+      calendarAcousticDescription: "Live-Akustikmusik, Drinks des Hauses und eine gemütliche Lounge-Atmosphäre.",
+      calendarDjTitle: "DJ-Abend bis spät",
+      calendarDjDescription: "Gast-DJs und gute Beats für einen langen Abend.",
+      calendarJazzTitle: "Live-Jazzabend",
+      calendarJazzDescription: "Ein gemütlicher Abend mit Live-Jazz und raffinierten Drinks.",
+      calendarSingerTitle: "Live-Gesangsabend",
+      calendarSingerDescription: "Freuen Sie sich auf ausdrucksstarken Gesang, Live-Begleitung und entspannte Lounge-Atmosphäre.",
+      calendarWednesdayLiveTitle: "Live-Gesang am Mittwoch",
+      calendarWednesdayLiveDescription: "Genießen Sie Live-Gesang und eine intime Lounge-Atmosphäre zur Wochenmitte.",
+      calendarThursdayDjTitle: "DJ-Abend am Donnerstag",
+      calendarThursdayDjDescription: "Gast-DJs sorgen mit entspannten Sets bis spät für Lounge-Stimmung.",
+      calendarSaturdayBandTitle: "Live-Band am Samstag",
+      calendarSaturdayBandDescription: "Feiern Sie das Wochenende mit Live-Musik und Drinks des Hauses.",
+      contactButton: "Kontakt",
+      contactNotice: "Dies ist nur ein Beispielformular und nicht mit einem Nachrichtendienst verbunden. Angaben werden weder gesendet noch gespeichert.",
+      contactNameLabel: "Name",
+      contactInfoLabel: "E-Mail oder Telefonnummer",
+      contactMessageLabel: "Nachricht",
+      contactSubmit: "Nachricht senden",
+      contactStatus: "Dieses Formular ist nicht verbunden; Ihre Nachricht wurde nicht gesendet.",
+      reservationButton: "Tisch reservieren",
+      reservationNotice: "Dies ist nur ein Beispielformular und nicht mit einem Reservierungssystem verbunden. Angaben werden weder gesendet noch gespeichert.",
+      reservationNameLabel: "Name",
+      reservationPhoneLabel: "Telefonnummer",
+      reservationDateLabel: "Datum",
+      reservationTimeLabel: "Uhrzeit",
+      reservationGuestsLabel: "Anzahl der Gäste",
+      reservationSubmit: "Reservierungsanfrage senden",
+      reservationStatus: "Dieses Formular ist nicht verbunden; Ihre Anfrage wurde nicht gesendet.",
+      menuNote: "Beispielkarte mit Beispielpreisen. Bitte fragen Sie unser Team nach Zutaten und Ernährungsbedürfnissen.",
+      footerTagline: "Warmes Licht. Gute Drinks. Bis spät geöffnet.",
+      footerContactLabel: "Kontakt",
+      floatingContact: "Kontakt",
+      backToTop: "Nach oben",
+      footerMapLabel: "Beispieladresse in Google Maps öffnen",
+      footerViberLabel: "Kontaktieren Sie uns über Viber",
+      footerMessengerLabel: "Schreiben Sie uns im Messenger",
+      footerSocialLabel: "Soziale Medien",
+      footerFacebookLabel: "Facebook",
+      footerInstagramLabel: "Instagram",
+      footerTikTokLabel: "TikTok",
+      footerContactNote: "Kontaktdaten, Adresse und Links sind Beispiele – bitte vor der Veröffentlichung ersetzen."
+    };
+
+    const arabicText = {
+      navLabel: "التنقل الرئيسي",
+      languageLabel: "اختر اللغة",
+      navHookah: "الشيشة",
+      navCocktails: "كوكتيلات",
+      navWine: "النبيذ والبيرة",
+      navBites: "أطباق خفيفة",
+      navCoffee: "القهوة والحلويات",
+      heroEyebrow: "أمسية تستحق أن تُعاش",
+      heroTitleFirst: "ابقوا",
+      heroTitleSecond: "حتى وقت متأخر.",
+      heroDescription: "شيشة مميزة، وكوكتيلات محضّرة بعناية، وأجواء دافئة على ضوء الشموع، وأطباق شهية للمشاركة.",
+      exploreMenu: "اكتشفوا القائمة",
+      heroEvents: "الفعاليات",
+      introEyebrow: "في البار",
+      introTitle: "متعة صغيرة",
+      introDescription: "مشروبات كلاسيكية ومفضلات المكان، لأمسيات هادئة ورفقة طيبة.",
+      galleryEyebrow: "نظرة من الداخل",
+      galleryTitle: "اعثروا على ركنكم المفضل",
+      galleryDescription: "ألقوا نظرة على المكان واكتشفوا مساحة للاسترخاء.",
+      galleryControls: "عناصر التحكم في المعرض",
+      galleryPrevious: "الصور السابقة",
+      galleryNext: "الصور التالية",
+      gallery1ImageAlt: "صالة مضاءة بإضاءة دافئة ومقاعد مريحة وحميمة",
+      gallery1Title: "ركن على ضوء الشموع",
+      gallery1Description: "إضاءة كهرمانية ناعمة ومقاعد حميمة لأمسية هادئة.",
+      gallery2ImageAlt: "مقهى واسع بجدران من الطوب وطاولات خشبية",
+      gallery2Title: "قاعة طعام مشرقة",
+      gallery2Description: "مساحة رحبة وجدران من الطوب ومساحة مريحة لقضاء الوقت.",
+      gallery3ImageAlt: "صالة بها طاولات مجهزة لأمسية جميلة",
+      gallery3Title: "اجتمعوا معًا",
+      gallery3Description: "استمتعوا مع الأصدقاء تحت وهج المصابيح المتدلية.",
+      gallery4ImageAlt: "مطعم مريح يضم ركنًا هادئًا للجلوس",
+      gallery4Title: "جلسة في زاوية هادئة",
+      gallery4Description: "ركن هادئ للأحاديث والكوكتيلات وأغنية أخرى.",
+      cocktailImageAlt: "كوكتيلات ملوّنة تُقدّم في البار",
+      cocktailsTitle: "كوكتيلاتنا المميزة",
+      cocktailsTagline: "لمسة من البهجة",
+      cocktail1Name: "Velvet Old Fashioned",
+      cocktail1Description: "ويسكي الجاودار، وشراب القيقب، ومرارة عطرية، وبرتقال",
+      cocktail2Name: "مارتيني منتصف الليل",
+      cocktail2Description: "فودكا، وإسبريسو، ومشروب القهوة، وكاكاو",
+      cocktail3Name: "روزماري 75",
+      cocktail3Description: "جين، وليمون، وشراب إكليل الجبل، ونبيذ فوار",
+      cocktail4Name: "سبريتز الساعة الذهبية",
+      cocktail4Description: "برتقال مُر، وزهر البيلسان، ونبيذ فوار، وصودا",
+      wineImageAlt: "كؤوس نبيذ جاهزة للتقديم",
+      wineTitle: "النبيذ والبيرة",
+      wineTagline: "نخب هذه الليلة",
+      wine1Name: "بروسكو، فينيتو",
+      wine1Description: "كمثرى منعشة وخوخ أبيض · كأس",
+      wine2Name: "بينو نوار، ويلاميت",
+      wine2Description: "كرز أحمر وتوابل خفيفة · كأس",
+      wine3Name: "شاردونيه، سونوما",
+      wine3Description: "حمضيات وفاكهة بستان ولمسة بلوط خفيفة · كأس",
+      wine4Name: "لاجر محلي مصنوع بحرفية",
+      wine4Description: "خفيف ومنعش وسهل الشرب · من الصنبور",
+      bitesImageAlt: "كعكة شوكولاتة تُقدّم للتحلية",
+      bitesTitle: "أطباق للمشاركة",
+      bitesTagline: "للمشاركة والاستمتاع",
+      bite1ImageAlt: "بطاطا مقلية مقرمشة بالكمأة والأعشاب",
+      bite2ImageAlt: "بوراتا مع الطماطم والريحان الطازج",
+      bite3ImageAlt: "تارتار لحم بقري مع صفار البيض وخبز محمص",
+      bite4ImageAlt: "فوندان الشوكولاتة يُقدّم مع الكريمة",
+      bite1Name: "بطاطا مقلية بالكمأة",
+      bite1Description: "بارميزان، وأعشاب، وأيولي بالثوم المشوي",
+      bite2Name: "بوراتا وفاكهة موسمية",
+      bite2Description: "خبز مخمّر مشوي، وريحان، وخل بلسمي معتّق",
+      bite3Name: "ستيك تارتار",
+      bite3Description: "كبر، وبصل شالوت، وصفار بيض مُعالج، وشرائح مقرمشة",
+      bite4Name: "فوندان الشوكولاتة",
+      bite4Description: "شوكولاتة داكنة دافئة، وكريمة الفانيليا، وملح البحر",
+      zeroImageAlt: "مشروبات ملوّنة خالية من الكحول مع فاكهة طازجة",
+      zeroTitle: "مشروبات بلا كحول",
+      zeroTagline: "منعش ومبهج",
+      zero1Name: "حديقة وتونيك",
+      zero1Description: "خيار، وليمون أخضر، وأعشاب طازجة، وتونيك",
+      zero2Name: "فِزّ الكمثرى المتبّل",
+      zero2Description: "كمثرى، وزنجبيل، وليمون، وماء فوار",
+      zero3Name: "أفترغلو",
+      zero3Description: "برتقال أحمر، وكركديه، وفانيليا، وصودا",
+      zero4Name: "مشروب الليمون واللافندر الفوّار",
+      zero4Description: "ليمون، وشراب اللافندر، ونعناع طازج، وماء فوار",
+      coffeeImageAlt: "فنجان قهوة محضّرة طازجًا",
+      coffeeTitle: "القهوة والحلويات",
+      coffeeTagline: "لحظة حلوة",
+      coffee1Name: "القهوة البوسنية",
+      coffee1Description: "قهوة تُحضّر ببطء وتُقدّم مع راحة الحلقوم",
+      coffee2Name: "إسبريسو",
+      coffee2Description: "قهوة مركّزة وقصيرة",
+      coffee3Name: "توفاهيا",
+      coffee3Description: "تفاحة محشوة بالجوز مع كريمة الفانيليا",
+      coffee4Name: "حلوى اليوم",
+      coffee4Description: "كعكة منزلية الصنع مع فاكهة موسمية",
+      juiceImageAlt: "عصير طازج معصور يُقدّم مع الفاكهة",
+      juiceTitle: "عصائر طبيعية طازجة",
+      juiceTagline: "طازج ومفعم بالحيوية",
+      mostPopular: "الأكثر شعبية",
+      juice1Name: "عصير برتقال طازج",
+      juice1Description: "يُعصر طازجًا عند الطلب",
+      juice2Name: "عصير التفاح الأخضر",
+      juice2Description: "عصير منعش من التفاح الأخضر الطازج",
+      juice3Name: "عصير الرمان",
+      juice3Description: "رمان معصور طازجًا",
+      juice4Name: "عصير الجزر والزنجبيل",
+      juice4Description: "جزر معصور طازجًا مع التفاح والزنجبيل",
+      sarajevoArtTitle: "رسم خطّي ذهبي لأفق سراييفو",
+      hookahGraphicTitle: "رسم توضيحي للشيشة",
+      hookahGraphicDescription: "شيشة مفصّلة برأس خزفي وساق معدنية مصقولة وخرطوم منحنٍ وقاعدة زجاجية، مع دخان وفقاعات متصاعدة.",
+      hookahEyebrow: "استمتعوا بوقتكم",
+      hookahTitle: "صالة الشيشة",
+      hookahDescription: "اختاروا نكهة كلاسيكية أو اطلبوا خلطة خاصة من فريقنا. تشمل كل جلسة تجهيزًا جديدًا وخدمة متكاملة.",
+      hookah1Name: "جلسة كلاسيكية",
+      hookah1Description: "اختيار من نكهات المكان",
+      hookah2Name: "خلطة مميزة",
+      hookah2Description: "مزيج من نكهتين يختارهما المكان",
+      hookah3Name: "اختيار فاخر",
+      hookah3Description: "مجموعة من النكهات الفاخرة",
+      hookahLegalNote: "الأسعار نموذجية. الخدمة متاحة فقط للضيوف الذين بلغوا السن القانوني للتدخين؛ يرجى الالتزام بالأنظمة المحلية.",
+      experienceImageAlt: "كوكتيل مُعد بعناية في بار بإضاءة هادئة",
+      experienceEyebrow: "اجعلوا الأمسية مميزة",
+      experienceTitleFirst: "مشروبات رائعة.",
+      experienceTitleSecond: "ورفقة أروع.",
+      experienceDescription: "استقروا في مقاعدكم، واطلبوا جولة أخرى، ودعوا الأمسية تسير على مهل. هذه قائمة نموذجية يمكن تكييفها مع باركم.",
+      storiesEyebrow: "من الصالة",
+      storiesTitle: "أحدث الأخبار والفعاليات",
+      storiesDescription: "أمسيات جديدة ورفقة طيبة وحكايات من The Velvet Room.",
+      storiesControlsLabel: "أزرار التنقل بين القصص",
+      storiesPrevious: "القصص السابقة",
+      storiesNext: "القصص التالية",
+      storiesNote: "قصص نموذجية — استبدلوا الصور والعناوين والنصوص بأخبار فعالياتكم.",
+      storiesReadMore: "اقرأ المزيد",
+      story1ImageAlt: "فرقة موسيقية صغيرة تعزف على الغيتار ولوحة المفاتيح",
+      story1Category: "فرقة موسيقية مباشرة · فعالية نموذجية",
+      story1Title: "أمسية موسيقية في الصالة",
+      story1Teaser: "عزف حي على الغيتار ولوحة المفاتيح وكوكتيلات محضّرة بعناية وأجواء مريحة وحميمة.",
+      story1Body: "استمتعوا بأداء مباشر لفرقة أكوستيك عصرية مع الغيتار ولوحة المفاتيح وكوكتيلات المكان. أضيفوا أسماء الفنانين وتاريخ الفعالية وتفاصيل الحجز قبل النشر.",
+      story2ImageAlt: "داخل بار كوكتيلات بإضاءة دافئة",
+      story2Category: "من خلف البار · قصة نموذجية",
+      story2Title: "فنّ الكوكتيل المميز",
+      story2Teaser: "اكتشفوا النكهات والإلهام وراء مجموعة كوكتيلاتنا الخاصة.",
+      story2Body: "يبدأ الكوكتيل الرائع بمكونات مختارة بعناية ولمسة من الخيال. استخدموا هذا المكان للتعريف بمشروبكم المفضل ومكوناته والحكاية وراءه.",
+      story3ImageAlt: "أصدقاء يحتفلون معًا في لقاء مسائي",
+      story3Category: "أجواء الصالة · قصة نموذجية",
+      story3Title: "عطلة أسبوع لا تُنسى",
+      story3Teaser: "رفقة طيبة وأضواء متلألئة وسبب يدعو إلى إطالة السهرة.",
+      story3Body: "اجمعوا أصدقاءكم واقضوا الأمسية في صالتنا. أضيفوا هنا تفاصيل فعاليتكم القادمة أو قائمتكم الخاصة أو حجوزات المجموعات.",
+      story4ImageAlt: "جمهور يستمتع بفعالية موسيقية مباشرة",
+      story4Category: "ليلة دي جي · فعالية نموذجية",
+      story4Title: "جلسات دي جي حتى وقت متأخر",
+      story4Teaser: "منسقو موسيقى ضيوف وإيقاعات مبهجة وكوكتيلات تُبقي السهرة مستمرة.",
+      story4Body: "انضموا إلينا في أمسية صالة مع منسقي موسيقى ضيوف وأغانٍ تدعو إلى الرقص. أضيفوا تاريخ الفعالية وأسماء منسقي الموسيقى وتفاصيل الحجز قبل النشر.",
+      calendarEyebrow: "سجّلوا الموعد",
+      calendarTitle: "ثلاثة أشهر من الفعاليات",
+      calendarDescription: "اكتشفوا أمسيات الموسيقى الحية وعروض الصباح في لمحة.",
+      calendarLegend: "فعاليات وعروض",
+      calendarControlsLabel: "عناصر التحكم في التقويم",
+      calendarPrevious: "الشهر السابق",
+      calendarNext: "الشهر التالي",
+      calendarRegion: "فعاليات الأشهر الثلاثة القادمة",
+      calendarNote: "مواعيد الفعاليات تجريبية — يرجى تأكيد التفاصيل مع الصالة قبل النشر.",
+      calendarLiveLabel: "أمسية في الصالة",
+      calendarEmpty: "لا توجد فعاليات قادمة هذا الشهر.",
+      calendarAcousticTitle: "أمسية حفلة موسيقية أكوستية",
+      calendarAcousticDescription: "موسيقى أكوستية مباشرة ومشروبات مميزة وأجواء صالة مريحة.",
+      calendarDjTitle: "أمسية دي جي حتى وقت متأخر",
+      calendarDjDescription: "منسقو موسيقى ضيوف وإيقاعات ممتعة لأمسية طويلة.",
+      calendarJazzTitle: "أمسية جاز مباشرة",
+      calendarJazzDescription: "أمسية هادئة من موسيقى الجاز الحية والمشروبات المحضّرة بعناية.",
+      calendarSingerTitle: "أمسية غناء مباشر",
+      calendarSingerDescription: "استمتعوا بأصوات مميزة ومرافقة موسيقية مباشرة وأجواء صالة مريحة.",
+      calendarWednesdayLiveTitle: "أمسية غناء مباشر يوم الأربعاء",
+      calendarWednesdayLiveDescription: "استمتعوا بالغناء المباشر وأجواء الصالة الحميمة في منتصف الأسبوع.",
+      calendarThursdayDjTitle: "ليلة دي جي يوم الخميس",
+      calendarThursdayDjDescription: "يقدّم منسقو الموسيقى الضيوف إيقاعات هادئة وأجواء صالة تستمر حتى وقت متأخر.",
+      calendarSaturdayBandTitle: "فرقة موسيقية مباشرة يوم السبت",
+      calendarSaturdayBandDescription: "احتفلوا بعطلة نهاية الأسبوع مع الموسيقى الحية والمشروبات المميزة.",
+      contactButton: "تواصلوا معنا",
+      contactNotice: "هذا نموذج تواصل تجريبي فقط وغير متصل بخدمة إرسال الرسائل. لن تُرسل البيانات أو تُحفظ.",
+      contactNameLabel: "الاسم",
+      contactInfoLabel: "البريد الإلكتروني أو الهاتف",
+      contactMessageLabel: "الرسالة",
+      contactSubmit: "إرسال الرسالة",
+      contactStatus: "هذا النموذج غير متصل؛ لم تُرسل رسالتكم.",
+      reservationButton: "احجزوا طاولة",
+      reservationNotice: "هذا نموذج تجريبي فقط وغير متصل بخدمة حجز. لن تُرسل البيانات أو تُحفظ.",
+      reservationNameLabel: "الاسم",
+      reservationPhoneLabel: "رقم الهاتف",
+      reservationDateLabel: "التاريخ",
+      reservationTimeLabel: "الوقت",
+      reservationGuestsLabel: "عدد الضيوف",
+      reservationSubmit: "إرسال طلب الحجز",
+      reservationStatus: "هذا النموذج غير متصل؛ لم يُرسل طلبكم.",
+      menuNote: "القائمة والأسعار للعرض فقط. يرجى سؤال فريقنا عن المكونات والاحتياجات الغذائية.",
+      footerTagline: "إضاءة دافئة. مشروبات طيبة. حتى وقت متأخر.",
+      footerContactLabel: "التواصل",
+      floatingContact: "تواصلوا معنا",
+      backToTop: "العودة إلى الأعلى",
+      footerMapLabel: "افتحوا العنوان النموذجي في خرائط Google",
+      footerViberLabel: "تواصلوا معنا عبر فايبر",
+      footerMessengerLabel: "راسلونا عبر ماسنجر",
+      footerSocialLabel: "وسائل التواصل الاجتماعي",
+      footerFacebookLabel: "فيسبوك",
+      footerInstagramLabel: "إنستغرام",
+      footerTikTokLabel: "تيك توك",
+      footerContactNote: "بيانات التواصل والعنوان والروابط نموذجية؛ يرجى استبدالها قبل النشر."
+    };
+
+    const englishText = new Map(
+      Array.from(document.querySelectorAll("[data-i18n]"), element => [element, element.textContent])
+    );
+    const englishAlt = new Map(
+      Array.from(document.querySelectorAll("[data-i18n-alt]"), element => [element, element.alt])
+    );
+    const englishAria = new Map(
+      Array.from(document.querySelectorAll("[data-i18n-aria]"), element => [element, element.getAttribute("aria-label")])
+    );
+    const englishTitle = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const englishDescription = description.content;
+    const translations = {
+      bs: bosnianText,
+      tr: turkishText,
+      de: germanText,
+      ar: arabicText
+    };
+    const languageNames = {
+      en: { en: "English", bs: "Bosnian", tr: "Turkish", de: "German", ar: "Arabic" },
+      bs: { en: "engleski", bs: "bosanski", tr: "turski", de: "njemački", ar: "arapski" },
+      tr: { en: "İngilizce", bs: "Boşnakça", tr: "Türkçe", de: "Almanca", ar: "Arapça" },
+      de: { en: "Englisch", bs: "Bosnisch", tr: "Türkisch", de: "Deutsch", ar: "Arabisch" },
+      ar: { en: "الإنجليزية", bs: "البوسنية", tr: "التركية", de: "الألمانية", ar: "العربية" }
+    };
+    const languageButtonLabels = {
+      en: { selected: "{language}, selected language", switch: "Switch to {language}" },
+      bs: { selected: "{language}, odabrani jezik", switch: "Prebaci na {language}" },
+      tr: { selected: "{language}, seçili dil", switch: "{language} diline geç" },
+      de: { selected: "{language}, ausgewählte Sprache", switch: "Zu {language} wechseln" },
+      ar: { selected: "{language}، اللغة المحددة", switch: "التبديل إلى {language}" }
+    };
+    const enlargePhotoLabels = {
+      en: "View larger image",
+      bs: "Prikaži veću fotografiju",
+      tr: "Daha büyük fotoğrafı göster",
+      de: "Größeres Bild anzeigen",
+      ar: "عرض صورة أكبر"
+    };
+    const localizedMetadata = {
+      bs: {
+        title: "The Velvet Room | Nargila bar",
+        description: "Nargila, kokteli, vino, kafa i kasni zalogaji u lounge baru The Velvet Room."
+      },
+      tr: {
+        title: "The Velvet Room | Nargile Lounge & Bar",
+        description: "The Velvet Room lounge'da nargile, kokteyller, şarap ve gece atıştırmalıkları."
+      },
+      de: {
+        title: "The Velvet Room | Shisha-Lounge & Bar",
+        description: "Shisha, Cocktails, Wein und Snacks bis spät in der Lounge The Velvet Room."
+      },
+      ar: {
+        title: "The Velvet Room | صالة شيشة وبار",
+        description: "شيشة وكوكتيلات ونبيذ ووجبات خفيفة لوقت متأخر في صالة The Velvet Room."
+      }
+    };
+    const contactToggle = document.querySelector("#contact-toggle");
+    const contactPanel = document.querySelector("#contact-panel");
+    const contactForm = document.querySelector("#contact-form");
+    const contactStatus = document.querySelector("#contact-status");
+    const reservationToggle = document.querySelector("#reservation-toggle");
+    const reservationPanel = document.querySelector("#reservation-panel");
+    const reservationForm = document.querySelector("#reservation-form");
+    const reservationDate = document.querySelector("#reservation-date");
+    const reservationStatus = document.querySelector("#reservation-status");
+    const galleryCarousel = document.querySelector("#gallery-carousel");
+    const galleryCards = Array.from(galleryCarousel.querySelectorAll(".lounge-gallery-card"));
+    const galleryControls = Array.from(document.querySelectorAll("[data-gallery-direction]"));
+    const storiesCarousel = document.querySelector("#stories-carousel");
+    const storyCards = Array.from(storiesCarousel.querySelectorAll(".news-card"));
+    const storyControls = Array.from(document.querySelectorAll("[data-news-direction]"));
+    const eventCalendarGrid = document.querySelector("#event-calendar-grid");
+    const eventCalendarControls = Array.from(document.querySelectorAll("[data-calendar-direction]"));
+    const floatingContactButton = document.querySelector(".floating-contact");
+    const backToTopButton = document.querySelector("#back-to-top");
+    const englishCalendarText = {
+      calendarLiveLabel: "Lounge night",
+      calendarEmpty: "No upcoming events this month.",
+      calendarAcousticTitle: "Acoustic concert night",
+      calendarAcousticDescription: "Live acoustic sets, signature drinks, and an intimate lounge atmosphere.",
+      calendarDjTitle: "Late-night DJ session",
+      calendarDjDescription: "Guest DJs and feel-good sets to carry the evening.",
+      calendarJazzTitle: "Live jazz night",
+      calendarJazzDescription: "An intimate evening of live jazz and crafted drinks.",
+      calendarSingerTitle: "Live singer night",
+      calendarSingerDescription: "Join us for soulful vocals, live accompaniment, and a relaxed lounge atmosphere.",
+      calendarWednesdayLiveTitle: "Wednesday live vocals",
+      calendarWednesdayLiveDescription: "Step into midweek with live vocals and an intimate lounge atmosphere.",
+      calendarThursdayDjTitle: "Thursday DJ night",
+      calendarThursdayDjDescription: "Guest DJs bring laid-back sets and late-night lounge energy.",
+      calendarSaturdayBandTitle: "Saturday live band",
+      calendarSaturdayBandDescription: "Celebrate the weekend with live musicians and signature drinks."
+    };
+
+    function renderEventCalendar(language) {
+      const localizedText = translations[language];
+      const calendarText = key => localizedText ? localizedText[key] : englishCalendarText[key];
+      const calendarLocale = language === "bs" ? "sr-Latn" : language;
+      const monthFormatter = new Intl.DateTimeFormat(calendarLocale, { month: "long", year: "numeric" });
+      const weekdayFormatter = new Intl.DateTimeFormat(calendarLocale, { weekday: "short" });
+      const eventDateFormatter = new Intl.DateTimeFormat(calendarLocale, {
+        weekday: "short",
+        month: "short",
+        day: "numeric"
+      });
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const calendarMonths = [];
+
+      function nthWeekdayOfMonth(year, month, weekday, occurrence) {
+        const firstOfMonth = new Date(year, month, 1);
+        const dayOffset = (weekday - firstOfMonth.getDay() + 7) % 7;
+        return 1 + dayOffset + (occurrence - 1) * 7;
+      }
+
+      function createElement(tagName, className, text) {
+        const element = document.createElement(tagName);
+        if (className) element.className = className;
+        if (text) element.textContent = text;
+        return element;
+      }
+
+      for (let monthOffset = 0; monthOffset < 3; monthOffset += 1) {
+        const monthStart = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+        const year = monthStart.getFullYear();
+        const month = monthStart.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const performanceTypes = [
+          {
+            type: "acoustic",
+            titleKey: "calendarAcousticTitle",
+            descriptionKey: "calendarAcousticDescription",
+            imageSrc: "https://images.unsplash.com/photo-1605340406960-f5b496c38b3d?auto=format&fit=crop&w=144&h=144&q=80"
+          },
+          {
+            type: "dj",
+            titleKey: "calendarDjTitle",
+            descriptionKey: "calendarDjDescription",
+            imageSrc: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=144&h=144&q=80"
+          },
+          {
+            type: "jazz",
+            titleKey: "calendarJazzTitle",
+            descriptionKey: "calendarJazzDescription",
+            imageSrc: "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=144&h=144&q=80"
+          }
+        ];
+        const singerImages = [
+          "https://images.unsplash.com/photo-1517230878791-4d28214057c2?auto=format&fit=crop&w=144&h=144&q=80",
+          "https://images.unsplash.com/photo-1608319917470-9d9179430f8d?auto=format&fit=crop&w=144&h=144&q=80",
+          "https://images.unsplash.com/photo-1527261834078-9b37d35a4a32?auto=format&fit=crop&w=144&h=144&q=80"
+        ];
+        const weekdayEventImages = {
+          wednesday: [
+            "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=144&h=144&q=80",
+            "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=144&h=144&q=80",
+            "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=144&h=144&q=80"
+          ],
+          thursday: [
+            "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=144&h=144&q=80",
+            "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=144&h=144&q=80",
+            "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=144&h=144&q=80"
+          ],
+          saturday: [
+            "https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=144&h=144&q=80",
+            "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=144&h=144&q=80",
+            "https://images.unsplash.com/photo-1565035010268-a3816f98589a?auto=format&fit=crop&w=144&h=144&q=80"
+          ]
+        };
+        const performance = performanceTypes[monthOffset];
+        const monthEvents = [
+          {
+            day: nthWeekdayOfMonth(year, month, 5, 2),
+            type: performance.type,
+            titleKey: performance.titleKey,
+            descriptionKey: performance.descriptionKey,
+            labelKey: "calendarLiveLabel",
+            imageSrc: performance.imageSrc
+          },
+          {
+            day: nthWeekdayOfMonth(year, month, 2, 3),
+            type: "singers",
+            titleKey: "calendarSingerTitle",
+            descriptionKey: "calendarSingerDescription",
+            labelKey: "calendarLiveLabel",
+            imageSrc: singerImages[monthOffset]
+          },
+          {
+            day: nthWeekdayOfMonth(year, month, 3, 2),
+            type: "wednesday-live",
+            titleKey: "calendarWednesdayLiveTitle",
+            descriptionKey: "calendarWednesdayLiveDescription",
+            labelKey: "calendarLiveLabel",
+            imageSrc: weekdayEventImages.wednesday[monthOffset]
+          },
+          {
+            day: nthWeekdayOfMonth(year, month, 4, 2),
+            type: "thursday-dj",
+            titleKey: "calendarThursdayDjTitle",
+            descriptionKey: "calendarThursdayDjDescription",
+            labelKey: "calendarLiveLabel",
+            imageSrc: weekdayEventImages.thursday[monthOffset]
+          },
+          {
+            day: nthWeekdayOfMonth(year, month, 6, 3),
+            type: "saturday-band",
+            titleKey: "calendarSaturdayBandTitle",
+            descriptionKey: "calendarSaturdayBandDescription",
+            labelKey: "calendarLiveLabel",
+            imageSrc: weekdayEventImages.saturday[monthOffset]
+          }
+        ]
+          .filter(event => new Date(year, month, event.day) >= today)
+          .sort((first, second) => first.day - second.day);
+        const monthCard = createElement("article", "event-month");
+        const monthHeading = createElement("h4", "", monthFormatter.format(monthStart));
+        monthHeading.id = "event-month-" + monthOffset;
+        monthCard.setAttribute("aria-labelledby", monthHeading.id);
+        monthCard.append(monthHeading);
+
+        const calendar = createElement("div", "event-month-calendar");
+        const weekdays = createElement("div", "event-weekdays");
+        for (let weekday = 0; weekday < 7; weekday += 1) {
+          const date = new Date(2024, 0, weekday + 1);
+          weekdays.append(createElement("span", "event-weekday", weekdayFormatter.format(date)));
+        }
+        calendar.append(weekdays);
+
+        const days = createElement("div", "event-days");
+        const leadingDays = (monthStart.getDay() + 6) % 7;
+        for (let blank = 0; blank < leadingDays; blank += 1) {
+          const spacer = createElement("span", "event-date");
+          spacer.setAttribute("aria-hidden", "true");
+          days.append(spacer);
+        }
+
+        for (let day = 1; day <= daysInMonth; day += 1) {
+          const markedEvent = monthEvents.find(event => event.day === day);
+          if (markedEvent) {
+            const eventDate = new Date(year, month, day);
+            const anchor = createElement("a", "event-date event-date-link", String(day));
+            anchor.href = "#event-" + monthOffset + "-" + markedEvent.type;
+            anchor.setAttribute("aria-label", eventDateFormatter.format(eventDate) + ": " + calendarText(markedEvent.titleKey));
+            days.append(anchor);
+          } else {
+            days.append(createElement("span", "event-date", String(day)));
+          }
+        }
+        calendar.append(days);
+        monthCard.append(calendar);
+
+        const banners = createElement("div", "event-banners");
+        monthEvents.forEach(event => {
+          const banner = createElement("article", "event-banner");
+          banner.id = "event-" + monthOffset + "-" + event.type;
+          const eventDate = new Date(year, month, event.day);
+          const label = createElement("p", "event-banner-label", calendarText(event.labelKey));
+          const date = createElement("p", "event-banner-date", eventDateFormatter.format(eventDate));
+          const title = createElement("h5", "", calendarText(event.titleKey));
+          const description = createElement("p", "event-banner-description", calendarText(event.descriptionKey));
+          const image = createElement("img", "event-banner-image");
+          image.src = event.imageSrc;
+          image.alt = "";
+          image.width = 72;
+          image.height = 72;
+          image.loading = "lazy";
+          image.decoding = "async";
+          banner.append(label, date, title, description, image);
+          banners.append(banner);
+        });
+        if (!monthEvents.length) {
+          banners.append(createElement("p", "event-banner-empty", calendarText("calendarEmpty")));
+        }
+        monthCard.append(banners);
+        monthCard.querySelectorAll(".event-date-link").forEach(dateLink => {
+          const banner = monthCard.querySelector(dateLink.hash);
+          if (!banner) throw new Error("Calendar date has no matching event banner: " + dateLink.hash);
+          const highlightBanner = () => banner.classList.add("is-active");
+          const clearBannerHighlight = () => banner.classList.remove("is-active");
+          dateLink.addEventListener("pointerenter", highlightBanner);
+          dateLink.addEventListener("pointerleave", clearBannerHighlight);
+          dateLink.addEventListener("focus", highlightBanner);
+          dateLink.addEventListener("blur", clearBannerHighlight);
+        });
+        calendarMonths.push(monthCard);
+      }
+
+      eventCalendarGrid.replaceChildren(...calendarMonths);
+      updateEventCalendarControls();
+    }
+
+    function updateBackToTopVisibility() {
+      const shouldHide = window.scrollY < 400;
+      floatingContactButton.hidden = shouldHide;
+      backToTopButton.hidden = shouldHide;
+    }
+
+    backToTopButton.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+
+    window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+    updateBackToTopVisibility();
+
+    function updateStoryControls() {
+      const maxScroll = storiesCarousel.scrollWidth - storiesCarousel.clientWidth;
+      storyControls.forEach(button => {
+        const direction = Number(button.dataset.newsDirection);
+        button.disabled = direction < 0
+          ? storiesCarousel.scrollLeft <= 2
+          : storiesCarousel.scrollLeft >= maxScroll - 2;
+      });
+    }
+
+    storyControls.forEach(button => {
+      button.addEventListener("click", () => {
+        const cardGap = parseFloat(getComputedStyle(storiesCarousel).gap) || 0;
+        const distance = storyCards[0].getBoundingClientRect().width + cardGap;
+        storiesCarousel.scrollBy({
+          left: Number(button.dataset.newsDirection) * distance,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+    });
+
+    storiesCarousel.addEventListener("scroll", updateStoryControls, { passive: true });
+    window.addEventListener("resize", updateStoryControls);
+    updateStoryControls();
+
+    function updateEventCalendarControls() {
+      const maxScroll = eventCalendarGrid.scrollWidth - eventCalendarGrid.clientWidth;
+      eventCalendarControls.forEach(button => {
+        const direction = Number(button.dataset.calendarDirection);
+        button.disabled = direction < 0
+          ? eventCalendarGrid.scrollLeft <= 2
+          : eventCalendarGrid.scrollLeft >= maxScroll - 2;
+      });
+    }
+
+    eventCalendarControls.forEach(button => {
+      button.addEventListener("click", () => {
+        const monthCard = eventCalendarGrid.querySelector(".event-month");
+        const cardGap = parseFloat(getComputedStyle(eventCalendarGrid).gap) || 0;
+        const distance = monthCard.getBoundingClientRect().width + cardGap;
+        eventCalendarGrid.scrollBy({
+          left: Number(button.dataset.calendarDirection) * distance,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+    });
+
+    eventCalendarGrid.addEventListener("scroll", updateEventCalendarControls, { passive: true });
+    window.addEventListener("resize", updateEventCalendarControls);
+    updateEventCalendarControls();
+
+    function updateGalleryControls() {
+      const maxScroll = galleryCarousel.scrollWidth - galleryCarousel.clientWidth;
+      galleryControls.forEach(button => {
+        const direction = Number(button.dataset.galleryDirection);
+        button.disabled = direction < 0
+          ? galleryCarousel.scrollLeft <= 2
+          : galleryCarousel.scrollLeft >= maxScroll - 2;
+      });
+    }
+
+    galleryControls.forEach(button => {
+      button.addEventListener("click", () => {
+        const cardGap = parseFloat(getComputedStyle(galleryCarousel).gap) || 0;
+        const distance = galleryCards[0].getBoundingClientRect().width + cardGap;
+        galleryCarousel.scrollBy({
+          left: Number(button.dataset.galleryDirection) * distance,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+    });
+
+    galleryCarousel.addEventListener("scroll", updateGalleryControls, { passive: true });
+    window.addEventListener("resize", updateGalleryControls);
+    updateGalleryControls();
+
+    contactToggle.addEventListener("click", () => {
+      const isExpanded = contactToggle.getAttribute("aria-expanded") === "true";
+      contactToggle.setAttribute("aria-expanded", String(!isExpanded));
+      contactPanel.hidden = isExpanded;
+      if (!isExpanded) {
+        reservationToggle.setAttribute("aria-expanded", "false");
+        reservationPanel.hidden = true;
+        contactPanel.querySelector("input").focus();
+      }
+    });
+
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      contactStatus.hidden = false;
+    });
+
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    reservationDate.min = today.toISOString().slice(0, 10);
+
+    reservationToggle.addEventListener("click", () => {
+      const isExpanded = reservationToggle.getAttribute("aria-expanded") === "true";
+      reservationToggle.setAttribute("aria-expanded", String(!isExpanded));
+      reservationPanel.hidden = isExpanded;
+      if (!isExpanded) {
+        contactToggle.setAttribute("aria-expanded", "false");
+        contactPanel.hidden = true;
+        reservationPanel.querySelector("input").focus();
+      }
+    });
+
+    reservationForm.addEventListener("submit", event => {
+      event.preventDefault();
+      reservationStatus.hidden = false;
+    });
+
+    function selectMenuItemImage(thumbnail, scrollToLargeImage = true) {
+      const menuItem = thumbnail.closest(".menu-item");
+      const menuCard = thumbnail.closest(".menu-card");
+      const menuImage = menuCard.querySelector(".menu-image");
+      const imageLabel = menuCard.querySelector(".menu-image-label");
+      const priceBadge = menuCard.querySelector(".menu-image-price");
+      const itemName = menuItem.querySelector("h4");
+      const itemPrice = menuItem.querySelector(".price");
+      if (!menuImage || !imageLabel || !priceBadge || !itemName || !itemPrice) {
+        throw new Error("Menu image caption is missing required content.");
+      }
+
+      const imageUrl = new URL(thumbnail.currentSrc || thumbnail.src);
+      imageUrl.searchParams.set("fit", "crop");
+      imageUrl.searchParams.set("w", "800");
+      imageUrl.searchParams.set("h", "450");
+      imageUrl.searchParams.set("q", "80");
+
+      menuImage.src = imageUrl.toString();
+      menuImage.loading = "eager";
+      menuImage.alt = itemName.textContent;
+      menuImage.dataset.selectedItemName = itemName.dataset.i18n;
+      imageLabel.textContent = itemName.textContent;
+      priceBadge.textContent = itemPrice.textContent;
+      menuCard.querySelectorAll(".menu-item-image").forEach(image => {
+        image.setAttribute("aria-pressed", String(image === thumbnail));
+      });
+
+      if (scrollToLargeImage) {
+        menuCard.scrollIntoView({
+          block: "start",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      }
+    }
+
+    document.querySelectorAll(".menu-item-image").forEach(thumbnail => {
+      thumbnail.setAttribute("role", "button");
+      thumbnail.setAttribute("tabindex", "0");
+      thumbnail.setAttribute("aria-pressed", "false");
+      thumbnail.addEventListener("click", () => selectMenuItemImage(thumbnail));
+      thumbnail.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " " || event.key === "Space") {
+          event.preventDefault();
+          selectMenuItemImage(thumbnail);
+        }
+      });
+    });
+
+    document.querySelectorAll(".menu-grid .menu-card").forEach(menuCard => {
+      const firstThumbnail = menuCard.querySelector(".menu-item-image");
+      if (firstThumbnail) selectMenuItemImage(firstThumbnail, false);
+    });
+
+    function setLanguage(language) {
+      const selectedLanguage = language === "en" || Object.prototype.hasOwnProperty.call(translations, language)
+        ? language
+        : "en";
+      const translatedText = translations[selectedLanguage];
+      document.documentElement.lang = selectedLanguage;
+      document.documentElement.dir = selectedLanguage === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        const value = translatedText ? translatedText[key] : englishText.get(element);
+        if (typeof value !== "string") throw new Error("Missing translation: " + key);
+        element.textContent = value;
+      });
+
+      document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+        const value = translatedText ? translatedText[element.dataset.i18nAlt] : englishAlt.get(element);
+        if (typeof value !== "string") throw new Error("Missing image translation: " + element.dataset.i18nAlt);
+        element.alt = value;
+      });
+
+      document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        const key = element.dataset.i18nAria;
+        const value = translatedText ? translatedText[key] : englishAria.get(element);
+        if (typeof value !== "string") throw new Error("Missing accessibility translation: " + key);
+        element.setAttribute("aria-label", value);
+      });
+
+      document.querySelectorAll(".menu-item-image").forEach(image => {
+        const itemName = image.closest(".menu-item").querySelector("h4").textContent;
+        image.setAttribute("aria-label", enlargePhotoLabels[selectedLanguage] + ": " + itemName);
+      });
+
+      document.querySelectorAll(".menu-image[data-selected-item-name]").forEach(image => {
+        const itemName = image.closest(".menu-card").querySelector(
+          '[data-i18n="' + image.dataset.selectedItemName + '"]'
+        );
+        if (!itemName) throw new Error("Missing selected menu item: " + image.dataset.selectedItemName);
+        image.alt = itemName.textContent;
+        const menuCard = image.closest(".menu-card");
+        const selectedItem = itemName.closest(".menu-item");
+        const imageLabel = menuCard.querySelector(".menu-image-label");
+        const priceBadge = menuCard.querySelector(".menu-image-price");
+        const itemPrice = selectedItem.querySelector(".price");
+        if (!imageLabel || !priceBadge || !itemPrice) {
+          throw new Error("Menu image caption is missing selected item content.");
+        }
+        imageLabel.textContent = itemName.textContent;
+        priceBadge.textContent = itemPrice.textContent;
+      });
+
+      document.querySelectorAll("[data-language]").forEach(button => {
+        const isSelected = button.dataset.language === selectedLanguage;
+        const labelTemplate = languageButtonLabels[selectedLanguage][isSelected ? "selected" : "switch"];
+        button.setAttribute("aria-pressed", String(isSelected));
+        button.setAttribute("aria-label", labelTemplate.replace("{language}", languageNames[selectedLanguage][button.dataset.language]));
+      });
+
+      const metadata = localizedMetadata[selectedLanguage];
+      document.title = metadata ? metadata.title : englishTitle;
+      description.content = metadata ? metadata.description : englishDescription;
+      renderEventCalendar(selectedLanguage);
+    }
+
+    document.querySelectorAll("[data-language]").forEach(button => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+
+    setLanguage("en");
+  </script>
+</body>
+</html>
