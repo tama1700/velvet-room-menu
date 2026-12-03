@@ -587,6 +587,25 @@
       width: 3.5rem;
     }
 
+    .menu-image-promo {
+      background: rgba(34, 30, 22, .92);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+      color: #f0d992;
+      font-size: .72rem;
+      font-weight: 800;
+      left: 1rem;
+      letter-spacing: .04em;
+      padding: .55rem .8rem;
+      position: absolute;
+      text-transform: uppercase;
+      top: 1rem;
+      z-index: 1;
+    }
+
+    .menu-image-promo[hidden] { display: none; }
+
     :root[dir="rtl"] .menu-image-label {
       direction: rtl;
       text-align: right;
@@ -693,6 +712,36 @@
       color: var(--muted);
       font-size: .86rem;
       margin: .2rem 0 0;
+    }
+
+    .menu-item-promo {
+      border: 1px solid rgba(215, 184, 120, .45);
+      border-radius: 999px;
+      color: var(--gold);
+      display: inline-block;
+      font-size: .68rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-top: .35rem;
+      padding: .16rem .45rem;
+    }
+
+    .coffee-promo-price {
+      align-items: baseline;
+      display: inline-flex;
+      gap: .3rem;
+    }
+
+    .coffee-promo-price .original-price {
+      color: var(--muted);
+      font-size: .72rem;
+      text-decoration: line-through;
+    }
+
+    .coffee-promo-price .discounted-price {
+      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 700;
     }
 
     .menu-item-with-image {
@@ -1532,6 +1581,7 @@
             <span class="menu-image-label">Bosnian coffee</span>
             <span class="menu-image-price">$7</span>
           </div>
+          <span class="menu-image-promo" data-i18n="coffee2Promo" hidden>50% off until 11 AM</span>
         </div>
         <div class="menu-card-heading">
           <h3 id="coffee-title" data-i18n="coffeeTitle">Coffee &amp; sweets</h3>
@@ -1543,9 +1593,13 @@
           <span class="price">$7</span>
         </article>
         <article class="menu-item menu-item-with-image">
-          <img class="menu-item-image" src="https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
-          <div><h4 data-i18n="coffee2Name">Espresso</h4><p data-i18n="coffee2Description">A rich, short shot</p></div>
-          <span class="price">$4</span>
+          <img class="menu-item-image" data-featured-item src="https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
+          <div>
+            <h4 data-i18n="coffee2Name">Espresso</h4>
+            <p data-i18n="coffee2Description">A rich, short shot</p>
+            <span class="menu-item-promo" data-i18n="coffee2Promo">50% off until 11 AM</span>
+          </div>
+          <span class="price coffee-promo-price"><span class="original-price">$4</span><span class="discounted-price">$2</span></span>
         </article>
         <article class="menu-item menu-item-with-image">
           <img class="menu-item-image" src="https://images.unsplash.com/photo-1562007908-17c67e878c88?auto=format&amp;fit=crop&amp;w=160&amp;h=160&amp;q=80" alt="" loading="lazy">
@@ -2005,6 +2059,7 @@
       coffee1Description: "Polako pripremljena kafa, poslužena uz rahat lokum",
       coffee2Name: "Espresso",
       coffee2Description: "Kratka, intenzivna kafa",
+      coffee2Promo: "50% popusta do 11 sati",
       coffee3Name: "Tufahija",
       coffee3Description: "Jabuka punjena orasima, uz kremu od vanilije",
       coffee4Name: "Kolač dana",
@@ -2213,6 +2268,7 @@
       coffee1Description: "Yavaşça demlenir, lokum eşliğinde servis edilir",
       coffee2Name: "Espresso",
       coffee2Description: "Yoğun ve kısa bir kahve",
+      coffee2Promo: "Saat 11'e kadar %50 indirim",
       coffee3Name: "Tufahija",
       coffee3Description: "Ceviz dolgulu elma ve vanilya kreması",
       coffee4Name: "Günün tatlısı",
@@ -2421,6 +2477,7 @@
       coffee1Description: "Langsam gebrüht, serviert mit Rahat Lokum",
       coffee2Name: "Espresso",
       coffee2Description: "Ein kräftiger, kurzer Kaffee",
+      coffee2Promo: "50 % Rabatt bis 11 Uhr",
       coffee3Name: "Tufahija",
       coffee3Description: "Mit Walnüssen gefüllter Apfel und Vanillecreme",
       coffee4Name: "Kuchen des Tages",
@@ -2629,6 +2686,7 @@
       coffee1Description: "قهوة تُحضّر ببطء وتُقدّم مع راحة الحلقوم",
       coffee2Name: "إسبريسو",
       coffee2Description: "قهوة مركّزة وقصيرة",
+      coffee2Promo: "خصم 50٪ حتى 11 صباحًا",
       coffee3Name: "توفاهيا",
       coffee3Description: "تفاحة محشوة بالجوز مع كريمة الفانيليا",
       coffee4Name: "حلوى اليوم",
@@ -3167,12 +3225,20 @@
       reservationStatus.hidden = false;
     });
 
+    function getMenuItemImagePrice(menuItem) {
+      const itemPrice = menuItem.querySelector(".price");
+      if (!itemPrice) throw new Error("Menu item price is missing.");
+      const discountedPrice = itemPrice.querySelector(".discounted-price");
+      return (discountedPrice || itemPrice).textContent.trim();
+    }
+
     function selectMenuItemImage(thumbnail, scrollToLargeImage = true) {
       const menuItem = thumbnail.closest(".menu-item");
       const menuCard = thumbnail.closest(".menu-card");
       const menuImage = menuCard.querySelector(".menu-image");
       const imageLabel = menuCard.querySelector(".menu-image-label");
       const priceBadge = menuCard.querySelector(".menu-image-price");
+      const promoBadge = menuCard.querySelector(".menu-image-promo");
       const itemName = menuItem.querySelector("h4");
       const itemPrice = menuItem.querySelector(".price");
       if (!menuImage || !imageLabel || !priceBadge || !itemName || !itemPrice) {
@@ -3190,7 +3256,10 @@
       menuImage.alt = itemName.textContent;
       menuImage.dataset.selectedItemName = itemName.dataset.i18n;
       imageLabel.textContent = itemName.textContent;
-      priceBadge.textContent = itemPrice.textContent;
+      priceBadge.textContent = getMenuItemImagePrice(menuItem);
+      if (promoBadge) {
+        promoBadge.hidden = !menuItem.querySelector(".menu-item-promo");
+      }
       menuCard.querySelectorAll(".menu-item-image").forEach(image => {
         image.setAttribute("aria-pressed", String(image === thumbnail));
       });
@@ -3217,8 +3286,10 @@
     });
 
     document.querySelectorAll(".menu-grid .menu-card").forEach(menuCard => {
+      const featuredThumbnail = menuCard.querySelector(".menu-item-image[data-featured-item]");
       const firstThumbnail = menuCard.querySelector(".menu-item-image");
-      if (firstThumbnail) selectMenuItemImage(firstThumbnail, false);
+      const initialThumbnail = featuredThumbnail || firstThumbnail;
+      if (initialThumbnail) selectMenuItemImage(initialThumbnail, false);
     });
 
     function setLanguage(language) {
@@ -3269,7 +3340,7 @@
           throw new Error("Menu image caption is missing selected item content.");
         }
         imageLabel.textContent = itemName.textContent;
-        priceBadge.textContent = itemPrice.textContent;
+        priceBadge.textContent = getMenuItemImagePrice(selectedItem);
       });
 
       document.querySelectorAll("[data-language]").forEach(button => {
